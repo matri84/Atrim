@@ -838,10 +838,9 @@ POST_PERPAGE = 6;</code></pre>
                 <pre><code>&lt;?php
 
 $routes = [
-    "/"           =&gt; "home",
-    "/about"      =&gt; "about",
-    "/post/:id"   =&gt; "post",
-    "/user/:username/posts" =&gt; "user-posts",
+    "/"           =&gt; ["home","خانه"],
+    "/about"      =&gt; ["about","درباره ما"],
+    "/post/:id"   =&gt; ["post"],
 ];</code></pre>
             </div>
 
@@ -866,6 +865,7 @@ echo "شناسه پست: " . e($id);</code></pre>
                     <li>مقدار آرایه = نام فایل صفحه بدون پسوند <code>.atrim.php</code></li>
                     <li>اگر صفحه‌ای پیدا نشود، کد ۴۰۴ برگردانده می‌شود</li>
                     <li>می‌توانید فایل <code>Pages/404.atrim.php</code> بسازید تا صفحه ۴۰۴ سفارشی نمایش داده شود</li>
+                    <li>مقدار دوم ورودی که وارد می‌کنید در آینده به عنوان عنوان صفحه در نوبار استفاده می‌شود.</li>
                 </ul>
             </div>
         </section>
@@ -1025,6 +1025,50 @@ logOut();              // خروج و هدایت به صفحه اصلی</code></
                 </div>
                 <div class="method-body">
                     <p>تبدیل JSON به آبجکت/آرایه و برعکس (با پشتیبانی از یونیکد).</p>
+                </div>
+            </div>
+
+            <!-- navbar -->
+            <div class="method">
+                <div class="method-header">
+                    <span class="method-name">navbar()</span>
+                    <span class="badge badge-warning">Array</span>
+                </div>
+                <div class="method-body">
+                    <p>با استفاده از این تابع می‌توانید، در فایل header.php بخش نوبار را به صورت داینامیک تولید کنید. به این صورت که مقدار دوم آرایه routes عنوان صفحه و کلید هم آدرس آن صفحه است.</p>
+                    <div class="code-block">
+                        <div class="code-header"><span class="lang">مثال</span></div>
+                        <pre><code>
+                            <?php foreach (navbar() as $url => $title): ?>
+                                <li>
+                                    <a href="<?= $url ?>">
+                                        <?= $title ?>
+                                    </a>
+                                </li>
+                            <?php endforeach; ?>
+                        </code></pre>
+                    </div>
+                </div>
+            </div>
+
+            <!-- user -->
+            <div class="method">
+                <div class="method-header">
+                    <span class="method-name">user()</span>
+                    <span class="badge badge-warning">Array</span>
+                </div>
+                <div class="method-body">
+                    <p>با استفاده از این تابع و ذخیره آن در یک متغییر می‌توانید به اطلاعات user لاگین شده در هر جایی دسترسی داشته باشید.
+                    عضو‌های این آرایه مرتبط با جدول مربوط به user شما است.</p>
+                    <div class="code-block">
+                        <div class="code-header"><span class="lang">مثال</span></div>
+                        <pre><code>
+                            <?php 
+                            $user = user();
+                            $user["x"] #مقدار فیلد x متغییر را برمی‌گرداند.
+                            ?>
+                        </code></pre>
+                    </div>
                 </div>
             </div>
         </section>
