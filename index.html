@@ -1,0 +1,709 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <meta name="theme-color" content="#090e1b">
+        <link rel="icon" href="assets/images/icon.png">
+        <link rel="stylesheet" href="assets/css/style.css">
+        <meta name="description" content="مستندات رسمی Atrim؛ راهنمای نصب، توابع، کلاس‌ها و توسعه">
+        <title>Atrim | مستندات نسخه 1.0.0</title>
+    </head>
+    <body>
+        <div class="mobile-overlay" id="overlay"></div>
+        <aside class="sidebar" id="sidebar">
+            <div class="brand"><img src="assets/images/atrim-logo.svg" alt="Atrim">
+                <div><b>Atrim</b><small>مستندات فریم‌ورک</small></div><button id="close" class="icon-btn">×</button>
+            </div>
+            <div class="version"><i></i> نسخه مستندات <b>1.0.0</b></div>
+            <div class="search"><span>⌕</span><input id="search" placeholder="جست‌وجو در مستندات..." aria-label="جست‌وجو"><kbd>/</kbd></div>
+            <nav id="nav">
+                <a class="nav-link active" href="#intro">معرفی Atrim</a>
+                <div class="nav-group"><button class="group-title">شروع کار <span>⌄</span></button>
+                    <div class="children">
+                        <a class="nav-link" href="#requirements">پیش‌نیازها</a><a class="nav-link" href="#install">نصب و راه‌اندازی</a><a class="nav-link" href="#structure">ساختار پروژه</a><a class="nav-link" href="#env">تنظیمات env</a>
+                    </div>
+                </div>
+                <div class="nav-group"><button class="group-title">مبانی فریم‌ورک <span>⌄</span></button>
+                    <div class="children">
+                        <a class="nav-link" href="#lifecycle">چرخه اجرای برنامه</a><a class="nav-link" href="#routes">مسیریابی و Route</a><a class="nav-link" href="#pages">صفحات و پنل مدیریت</a><a class="nav-link" href="#assets">آدرس‌ها و Assets</a><a class="nav-link" href="#plugins">پلاگین‌ها</a>
+                    </div>
+                </div>
+                <div class="nav-group"><button class="group-title">توابع کاربردی <span>⌄</span></button>
+                    <div class="children">
+                        <a class="nav-link" href="#routing-functions">مسیریابی و دسترسی</a><a class="nav-link" href="#data-functions">داده و خروجی</a><a class="nav-link" href="#auth-functions">احراز هویت</a>
+                    </div>
+                </div>
+                <div class="nav-group"><button class="group-title">کلاس‌های اصلی <span>⌄</span></button>
+                    <div class="children">
+                        <a class="nav-link" href="#fh">کلاس FH · فایل‌ها</a><a class="nav-link" href="#sh">کلاس SH · نشست</a><a class="nav-link" href="#db">کلاس DB · دیتابیس</a><a class="nav-link" href="#vh">کلاس VH · اعتبارسنجی</a>
+                    </div>
+                </div>
+                <div class="nav-group"><button class="group-title">توسعه و نگهداری <span>⌄</span></button>
+                    <div class="children">
+                        <a class="nav-link" href="#cli">دستورهای CLI</a><a class="nav-link" href="#security">امنیت</a><a class="nav-link" href="#troubleshooting">رفع خطا</a><a class="nav-link" href="#versions">تاریخچه نسخه‌ها</a>
+                    </div>
+                </div>
+            </nav>
+            <div class="side-foot">راهنمای توسعه‌دهندگان PHP<br><a href="#versions">تغییرات نسخه 1.0.0 ←</a></div>
+        </aside>
+        <div class="page">
+            <header class="topbar"><button id="open" class="icon-btn">☰</button>
+                <div class="crumb">Atrim <span>/</span> <b id="crumb">معرفی Atrim</b></div>
+                <div class="top-actions"><a href="#versions">تغییرات نسخه</a><a class="download" href="" target="_blank" rel="noopener">دانلود Atrim ↓</a></div>
+            </header>
+            <main class="content">
+                <section class="doc-section hero" id="intro">
+                    <div class="eyebrow"><i></i> مستندات رسمی · نسخه 1.0.0</div>
+                    <div class="hero-layout">
+                        <div>
+                            <h1>با Atrim،<br><em>ساختارمند</em> توسعه بده.</h1>
+                            <p class="lead">Atrim یک فریم‌ورک PHP سبک برای ساخت برنامه‌های وب است. نسخه نخست ابزارهای پایه‌ای برای مسیریابی، مدیریت نشست، ارتباط با پایگاه داده، اعتبارسنجی ورودی‌ها و سازمان‌دهی صفحات را فراهم می‌کند.</p>
+                            <div class="actions"><a class="primary" href="#install">شروع نصب ←</a><a class="secondary" href="https://github.com/matri84/Atrim/releases/latest" target="_blank" rel="noopener">دریافت فریم‌ورک ↗</a></div>
+                            <div class="meta"><span>PHP 8.0+</span><span>ساختار قابل توسعه</span><span>مستندات فارسی</span></div>
+                        </div>
+                        <div class="hero-mark">
+                            <div class="glow"></div><img src="assets/images/atrim-logo.svg" alt="نشان Atrim"><span>BUILD · CONTROL · CREATE</span>
+                        </div>
+                    </div>
+                    <div class="feature-grid">
+                        <article><b>⌘</b>
+                            <h3>مسیریابی ساده</h3>
+                            <p>تعریف مسیرهای سایت و پنل مدیریت در یک فایل.</p>
+                        </article>
+                        <article><b>▤</b>
+                            <h3>ابزارهای آماده</h3>
+                            <p>کلاس‌های فایل، نشست، دیتابیس و اعتبارسنجی.</p>
+                        </article>
+                        <article><b>⌁</b>
+                            <h3>قابل توسعه</h3>
+                            <p>ساختار پوشه‌ای روشن برای افزودن قابلیت‌ها.</p>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="requirements"><label>01 · شروع کار</label>
+                    <h2>پیش‌نیازهای نصب</h2>
+                    <p>Installer از طریق ترمینال اجرا می‌شود؛ بنابراین PHP باید در خط فرمان سیستم (CLI) در دسترس باشد.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>پیش‌نیاز</th>
+                                    <th>کاربرد</th>
+                                    <th>وضعیت</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>PHP 8.0 یا بالاتر</td>
+                                    <td>کد از union type، match و str_starts_with استفاده می‌کند.</td>
+                                    <td>ضروری</td>
+                                </tr>
+                                <tr>
+                                    <td>PDO و درایور دیتابیس</td>
+                                    <td>اتصال از طریق PDO؛ برای MySQL افزونه pdo_mysql لازم است.</td>
+                                    <td>ضروری</td>
+                                </tr>
+                                <tr>
+                                    <td>mbstring</td>
+                                    <td>عملیات متنی و اعتبارسنجی UTF-8.</td>
+                                    <td>ضروری</td>
+                                </tr>
+                                <tr>
+                                    <td>readline برای PHP CLI</td>
+                                    <td>تابع readline() برای دریافت پاسخ‌های تعاملی Installer.</td>
+                                    <td>برای نصب تعاملی</td>
+                                </tr>
+                                <tr>
+                                    <td>Apache + mod_rewrite</td>
+                                    <td>برای استفاده از فایل .htaccess و مسیرهای تمیز.</td>
+                                    <td>در Apache</td>
+                                </tr>
+                                <tr>
+                                    <td>MySQL / MariaDB</td>
+                                    <td>درایور پیش‌فرض mysql است؛ دیتابیس باید از قبل ساخته شده باشد.</td>
+                                    <td>بسته به پروژه</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head"><span>Terminal · بررسی محیط</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>php -v
+php -m</code></pre>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="install"><label>02 · شروع کار</label>
+                    <h2>نصب و راه‌اندازی Atrim</h2>
+                    <p>نصب تعاملی است؛ نام پروژه و اطلاعات اتصال دیتابیس از شما پرسیده می‌شود و سپس ساختار اولیه ساخته خواهد شد.</p>
+                    <ol class="steps">
+                        <li><b>فایل Installer را آماده کنید.</b>
+                            <p>فایل <code>installer</code> را در یک پوشه خالی قرار دهید.</p>
+                        </li>
+                        <li><b>ترمینال را در همان مسیر باز کنید.</b>
+                            <p>مسیر فعلی ترمینال باید محل قرارگیری فایل installer باشد.</p>
+                        </li>
+                        <li><b>دستور نصب را اجرا کنید.</b>
+                            <div class="code-block">
+                                <div class="code-head"><span>Terminal</span><button class="copy-code">کپی کد</button></div>
+                                <pre><code>php installer</code></pre>
+                            </div>
+                        </li>
+                        <li><b>به پرسش‌های نصب‌کننده پاسخ دهید.</b>
+                            <p>به‌ترتیب نام پروژه، میزبان دیتابیس، نام دیتابیس، نام کاربری و رمز عبور را وارد کنید. در صورت خالی گذاشتن ورودی‌ها، مقادیر پیش‌فرض Installer استفاده می‌شوند.</p>
+                        </li>
+                        <li><b>تا پیام موفقیت صبر کنید.</b>
+                            <p>تا نمایش <code>Created Successfull</code> پنجره را نبندید و Ctrl+C نزنید.</p>
+                        </li>
+                        <li><b>پروژه را در مسیر وب قرار دهید.</b>
+                            <p>پوشه ساخته‌شده باید داخل DocumentRoot وب‌سرور باشد یا DocumentRoot به آن اشاره کند.</p>
+                        </li>
+                        <li><b>فایل .env را بازبینی و سایت را اجرا کنید.</b>
+                            <p>APP_URL و اطلاعات دیتابیس را با محیط واقعی هماهنگ کنید و آدرس پروژه را در مرورگر باز کنید.</p>
+                        </li>
+                    </ol>
+                    <div class="code-block">
+                        <div class="code-head"><span>نمونه ورودی‌ها</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>Enter Project Name:
+Atrim
+Enter DataBase Host:
+localhost
+Enter DataBase Name:
+my_database
+Enter DataBase Username:
+root
+Enter DataBase Password:
+your_password</code></pre>
+                    </div>
+                    <div class="notice warning"><b>نکته امنیتی Installer</b>
+                        <p>حتما پس از اتمام نصب فایل installer را پاک کنید.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="structure"><label>03 · شناخت پروژه</label>
+                    <h2>ساختار پوشه‌ها</h2>
+                    <p>Installer پوشه‌ها و فایل‌های زیر را ایجاد می‌کند:</p>
+                    <div class="tree"><b>Atrim/</b> <small>ریشه پروژه</small>
+                        ├── Admin/ <small>صفحات مدیریت</small>
+                        ├── Assets/ <small>فایل‌های عمومی و آپلودها</small>
+                        ├── Core/ <small>هسته فریم‌ورک</small>
+                        │　├── Classes/ <small>FH، SH، DB، VH</small>
+                        │　├── Config/ <small>config.php و message.php</small>
+                        │　├── Connection/ <small>connection.php</small>
+                        │　├── Functions/ <small>توابع عمومی</small>
+                        │　├── Plugin/ <small>فایل‌های پلاگین</small>
+                        │　├── Routes/ <small>route.php</small>
+                        │　└── core.php
+                        ├── Pages/ <small>صفحات عمومی سایت</small>
+                        ├── .env <small>تنظیمات برنامه و دیتابیس</small>
+                        ├── .htaccess <small>هدایت درخواست‌ها به index.php</small>
+                        ├── atrim <small>ابزار خط فرمان</small>
+                        └── index.php <small>نقطه ورود وب</small></div>
+                    <p>صفحات عمومی با پسوند <code>.atrim.php</code> در Pages و صفحات مدیریت با همین پسوند در Admin ذخیره می‌شوند. فایل‌های header.php و footer.php نیز در Pages قرار دارند.</p>
+                </section>
+
+                <section class="doc-section" id="env"><label>04 · پیکربندی</label>
+                    <h2>تنظیمات فایل .env</h2>
+                    <p>فایل <code>Core/Config/config.php</code> فایل .env را می‌خواند و مقادیر را در آرایه سراسری <code>$conf</code> قرار می‌دهد.</p>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>کلید</th>
+                                    <th>کاربرد</th>
+                                    <th>پیش‌فرض Installer</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>APP_NAME</td>
+                                    <td>نام پروژه</td>
+                                    <td>نام واردشده</td>
+                                </tr>
+                                <tr>
+                                    <td>VERSION</td>
+                                    <td>نسخه برنامه</td>
+                                    <td>1.0.0</td>
+                                </tr>
+                                <tr>
+                                    <td>APP_URL</td>
+                                    <td>آدرس پایه برای URLها و تشخیص مسیر</td>
+                                    <td>http://127.0.0.1/نام‌پروژه</td>
+                                </tr>
+                                <tr>
+                                    <td>DB</td>
+                                    <td>درایور PDO</td>
+                                    <td>mysql</td>
+                                </tr>
+                                <tr>
+                                    <td>DB_HOST / DB_NAME</td>
+                                    <td>میزبان و نام دیتابیس</td>
+                                    <td>مقادیر ورودی</td>
+                                </tr>
+                                <tr>
+                                    <td>DB_USERNAME / DB_PASSWORD</td>
+                                    <td>اطلاعات ورود</td>
+                                    <td>مقادیر ورودی</td>
+                                </tr>
+                                <tr>
+                                    <td>DB_PORT / DB_CHARSET</td>
+                                    <td>پورت و کدگذاری اتصال</td>
+                                    <td>3306 / utf8mb4</td>
+                                </tr>
+                                <tr>
+                                    <td>EXPIRE_TIME</td>
+                                    <td>زمان انقضای نشست عادی، ثانیه</td>
+                                    <td>60</td>
+                                </tr>
+                                <tr>
+                                    <td>LOGIN_EXPIRE_TIME</td>
+                                    <td>زمان انقضای نشست ورود، ثانیه</td>
+                                    <td>2592000</td>
+                                </tr>
+                                <tr>
+                                    <td>POST_PERPAGE</td>
+                                    <td>تعداد رکورد در هر صفحه</td>
+                                    <td>6</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head"><span>.env · نمونه</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>APP_NAME="Atrim"
+VERSION=1.0.0
+APP_URL=http://127.0.0.1/Atrim
+
+DB=mysql
+DB_HOST=localhost
+DB_NAME=my_database
+DB_USERNAME=root
+DB_PASSWORD=""
+DB_PORT=3306
+DB_CHARSET=utf8mb4
+
+EXPIRE_TIME=60
+LOGIN_EXPIRE_TIME=2592000
+POST_PERPAGE=6</code></pre>
+                    </div>
+                    <div class="notice warning"><b>اطلاعات حساس</b>
+                        <p>فایل .env حاوی رمز دیتابیس است. آن را در مخزن عمومی Git قرار ندهید و دسترسی مستقیم وب به آن را با تنظیمات سرور محدود کنید. APP_URL باید با آدرس واقعی پروژه هماهنگ باشد.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="lifecycle"><label>05 · مبانی فریم‌ورک</label>
+                    <h2>چرخه اجرای درخواست</h2>
+                    <p>درخواست وب از این مسیر عبور می‌کند:</p>
+                    <div class="flow">
+                        <div>۱. درخواست مرورگر <small>مثلاً /about</small></div><span>↓</span>
+                        <div>۲. .htaccess <small>هدایت درخواست به index.php</small></div><span>↓</span>
+                        <div>۳. index.php <small>بارگذاری core.php و اجرای Header، Router و Footer</small></div><span>↓</span>
+                        <div>۴. Core/core.php <small>تنظیمات، پیام‌ها، Route، اتصال، کلاس‌ها و توابع</small></div><span>↓</span>
+                        <div>۵. Router() <small>انتخاب فایل صفحه</small></div><span>↓</span>
+                        <div class="success">۶. خروجی صفحه <small>اجرای صفحه و سپس Footer</small></div>
+                    </div>
+                    <p>هسته، پلاگین‌ها را با <code>getPlugins()</code> بارگذاری می‌کند و اتصال PDO را به DB می‌دهد. اگر نشست ورود فعال باشد، زمان انقضای کلیدهای user و logged_in بررسی می‌شود.</p>
+                </section>
+
+                <section class="doc-section" id="routes"><label>06 · مسیریابی</label>
+                    <h2>تعریف Routeها</h2>
+                    <p>مسیرها در <code>Core/Routes/route.php</code> تعریف می‌شوند. آرایه <code>$routes</code> برای سایت و <code>$adminRoutes</code> برای بخش مدیریت است.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>Core/Routes/route.php</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>&lt;?php
+$routes = [
+    "/" =&gt; ["home", "خانه"],
+    "/about" =&gt; ["about", "درباره ما"],
+    "/user/:id" =&gt; ["user", "پروفایل کاربر"]
+];
+
+$adminRoutes = [
+    "/" =&gt; ["dashboard", "داشبورد"],
+    "/users" =&gt; ["users", "کاربران"]
+];</code></pre>
+                    </div>
+                    <p>کلید آرایه آدرس مسیر است. عضو صفرم مقدار، نام فایل صفحه بدون پسوند و عضو دوم عنوان مسیر برای <code>navbar()</code> است.</p>
+                    <ul>
+                        <li><code>/</code> به <code>Pages/home.atrim.php</code> متصل است.</li>
+                        <li><code>/admin/users</code> در آرایه admin جست‌وجو شده و فایل <code>Admin/users.atrim.php</code> را اجرا می‌کند.</li>
+                        <li>پارامتر پویا با دونقطه تعریف می‌شود؛ مثل <code>:id</code>. مقدار آن به‌صورت متغیر محلی در صفحه در دسترس است.</li>
+                        <li>در نبود مسیر، پاسخ 404 تنظیم می‌شود و اگر <code>Pages/404.atrim.php</code> باشد اجرا خواهد شد.</li>
+                        <li>در نسخه فعلی Routeها بر اساس URI تطبیق داده می‌شوند و تعریف متد HTTP مانند GET/POST برای هر مسیر وجود ندارد.</li>
+                    </ul>
+                    <div class="code-block">
+                        <div class="code-head"><span>Pages/user.atrim.php</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>&lt;?php
+// در مسیر /user/42 مقدار id برابر "42" است.
+echo "شناسه کاربر: " . e($id);</code></pre>
+                    </div>
+                    <div class="notice warning"><b>دسترسی پنل مدیریت</b>
+                        <p>تفکیک /admin و پوشه Admin به‌تنهایی احراز هویت یا سیستم مجوزدهی نیست. برای صفحات حساس از mustLogin() و منطق دسترسی مناسب استفاده کنید.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="pages"><label>07 · صفحات</label>
+                    <h2>ساخت صفحات سایت و مدیریت</h2>
+                    <p>هر صفحه یک فایل PHP است که توسط Router اجرا می‌شود. فایل‌های header.php و footer.php در مسیر عمومی به‌صورت خودکار از ورودی اصلی فراخوانی می‌شوند.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>Pages/about.atrim.php</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>&lt;section&gt;
+    &lt;h1&gt;درباره ما&lt;/h1&gt;
+    &lt;p&gt;اولین صفحه من با Atrim&lt;/p&gt;
+&lt;/section&gt;</code></pre>
+                    </div>
+                    <p>توابع getHeader و getFooter فقط فایل‌های ثابت <code>Pages/header.php</code> و <code>Pages/footer.php</code> را بررسی می‌کنند. Installer برای Admin فایل Header/Footer جداگانه نمی‌سازد؛ در صورت نیاز باید قالب جداگانه طراحی کنید.</p>
+                </section>
+
+                <section class="doc-section" id="assets"><label>08 · فایل‌های عمومی</label>
+                    <h2>آدرس‌دهی و Assets</h2>
+                    <p>پوشه Assets برای فایل‌هایی است که مرورگر باید به آن‌ها دسترسی داشته باشد؛ مانند CSS، JavaScript، تصاویر و فایل‌های آپلودی.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>در فایل صفحه</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>&lt;link rel="stylesheet" href="&lt;?php Assets('css/style.css'); ?&gt;"&gt;
+&lt;img src="&lt;?php Assets('images/logo.png'); ?&gt;" alt="لوگو"&gt;
+
+&lt;a href="&lt;?= e(url('/about')); ?&gt;"&gt;درباره ما&lt;/a&gt;</code></pre>
+                    </div>
+                    <p><code>Assets()</code> آدرس فایل در Assets را چاپ می‌کند؛ <code>url()</code> رشته آدرس را برمی‌گرداند. این تفاوت هنگام قرار دادن مقدار در ویژگی HTML مهم است.</p>
+                </section>
+
+                <section class="doc-section" id="plugins"><label>09 · افزونه‌پذیری</label>
+                    <h2>سیستم پلاگین</h2>
+                    <p>Installer پوشه <code>Core/Plugin</code> را می‌سازد. تابع <code>getPlugins()</code> فایل‌های مستقیم داخل این پوشه را با require بارگذاری می‌کند.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>Core/Plugin/example.php</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>&lt;?php
+function myPluginMessage(): string
+{
+    return 'پلاگین من فعال است';
+}</code></pre>
+                    </div>
+                    <div class="notice warning"><b>محدودیت نسخه فعلی</b>
+                        <p>سیستم پلاگین شامل نصب/حذف، فعال‌سازی، مدیریت وابستگی، رویدادها یا بارگذاری بازگشتی پوشه‌ها نیست. فایل‌های مستقیم پوشه Plugin اجرا می‌شوند؛ فقط کد قابل اعتماد قرار دهید و از تعریف توابع هم‌نام خودداری کنید.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="routing-functions"><label>10 · مرجع توابع</label>
+                    <h2>توابع مسیریابی و دسترسی</h2>
+                    <article class="api">
+                        <h3><code>Router(): void</code></h3>
+                        <p>URI درخواست را می‌خواند، مسیر پایه APP_URL را حذف می‌کند، عمومی یا admin بودن مسیر را تشخیص می‌دهد و فایل صفحه متناظر را اجرا می‌کند. در نبود مسیر، پاسخ 404 می‌دهد.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>getHeader(): void</code> و <code>getFooter(): void</code></h3>
+                        <p>فایل‌های <code>Pages/header.php</code> و <code>Pages/footer.php</code> را در صورت وجود با require بارگذاری می‌کنند.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>url(string $path = '/'): string</code></h3>
+                        <p>آدرس کامل را از ترکیب APP_URL و مسیر ورودی می‌سازد و برمی‌گرداند. مثال: <code>url('/profile')</code>.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>Assets(string $path): void</code></h3>
+                        <p>آدرس فایل داخل پوشه Assets را چاپ می‌کند؛ path باید مسیر نسبی داخل Assets باشد.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>go(string $path = '/'): void</code></h3>
+                        <p>هدر Location می‌فرستد و با exit اجرای PHP را متوقف می‌کند. پیش از فراخوانی نباید خروجی ارسال شده باشد.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>navbar(): array</code></h3>
+                        <p>از Routeهای عمومی مواردی را که عضو دوم دارند استخراج می‌کند و آرایه آدرس به عنوان برمی‌گرداند.</p>
+                    </article>
+                </section>
+
+                <section class="doc-section" id="data-functions"><label>11 · مرجع توابع</label>
+                    <h2>توابع داده و خروجی</h2>
+                    <article class="api">
+                        <h3><code>input(?string $key = null, mixed $default = null, string $method = 'POST'): mixed</code></h3>
+                        <p>داده را از POST، GET یا REQUEST می‌خواند. اگر key برابر null باشد کل آرایه منبع را برمی‌گرداند؛ در غیر این صورت مقدار کلید یا default را می‌دهد. method ناشناخته منبع خالی انتخاب می‌کند.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>old(string $key, mixed $default = '', string $method = 'POST'): mixed</code></h3>
+                        <p>مانند input از داده‌های درخواست مقدار می‌خواند. در نسخه فعلی داده را در نشست نگه نمی‌دارد و پس از redirect مانند old برخی فریم‌ورک‌ها عمل نمی‌کند.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>Query(?string $key = null, mixed $default = null): mixed</code></h3>
+                        <p>مقدار را از GET می‌خواند؛ بدون key کل آرایه $_GET را برمی‌گرداند.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>e(mixed $value): string</code></h3>
+                        <p>مقدارهای scalar یا Stringable را با htmlspecialchars و UTF-8 برای نمایش HTML escape می‌کند. null، boolean، آرایه و اشیای غیرقابل تبدیل را رشته خالی می‌کند.</p>
+                        <div class="code-block">
+                            <div class="code-head"><span>خروجی امن</span><button class="copy-code">کپی کد</button></div>
+                            <pre><code>&lt;h2&gt;&lt;?= e(input('title', 'بدون عنوان')); ?&gt;&lt;/h2&gt;</code></pre>
+                        </div>
+                    </article>
+                    <article class="api">
+                        <h3><code>J2A(string $json = ''): mixed</code></h3>
+                        <p>JSON را با json_decode به مقدار PHP تبدیل می‌کند. ورودی خالی یا JSON نامعتبر false می‌دهد. چون پارامتر دوم json_decode تعیین نشده، خروجی لزوماً آرایه نیست.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>A2J(mixed $value): string|false</code></h3>
+                        <p>مقدار PHP را به JSON تبدیل می‌کند؛ حروف فارسی و اسلش را بدون escape نگه می‌دارد و UTF-8 نامعتبر را جایگزین می‌کند.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>user()</code></h3>
+                        <p>اگر کلید user در نشست وجود داشته باشد مقدار آن را برمی‌گرداند؛ در غیر این صورت مقدار مشخصی تضمین نشده است. برای بررسی ورود از isLogin() استفاده کنید.</p>
+                    </article>
+                </section>
+
+                <section class="doc-section" id="auth-functions"><label>12 · مرجع توابع</label>
+                    <h2>توابع احراز هویت</h2>
+                    <article class="api">
+                        <h3><code>isLogin(): bool</code></h3>
+                        <p>وجود کلید logged_in در نشست را بررسی می‌کند. این تابع نقش یا مجوز کاربر را بررسی نمی‌کند.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>mustLogin(string $loginPath = '/login'): void</code></h3>
+                        <p>اگر isLogin() false باشد، کاربر را با go() به مسیر ورود هدایت می‌کند. پیش از هر خروجی در صفحه محافظت‌شده فراخوانی شود.</p>
+                    </article>
+                    <article class="api">
+                        <h3><code>logOut(): bool</code></h3>
+                        <p>اگر کاربر وارد نشده باشد false می‌دهد؛ در غیر این صورت کلیدهای logged_in و user را حذف کرده و کاربر را به صفحه اصلی هدایت می‌کند.</p>
+                    </article>
+                </section>
+
+                <section class="doc-section" id="fh"><label>13 · کلاس‌ها</label>
+                    <h2>کلاس FH — کار با فایل‌ها</h2>
+                    <p>کلاس <code>Core\Classes\FH</code> عملیات پایه فایل را در مسیر پایه Assets انجام می‌دهد. مسیر پایه هنگام بارگذاری کلاس تنظیم می‌شود.</p>
+                    <div class="api-list">
+                        <div><code>FH::exists($path): bool</code><span>بررسی وجود فایل یا پوشه.</span></div>
+                        <div><code>FH::read($path)</code><span>خواندن فایل معمولی؛ در غیر این صورت false.</span></div>
+                        <div><code>FH::write($path, $content)</code><span>نوشتن محتوا با LOCK_EX؛ فایل موجود بازنویسی می‌شود.</span></div>
+                        <div><code>FH::append($path, $content)</code><span>افزودن محتوا به انتهای فایل.</span></div>
+                        <div><code>FH::delete($path): bool</code><span>حذف فایل معمولی؛ پوشه را حذف نمی‌کند.</span></div>
+                        <div><code>FH::extension($path): string</code><span>پسوند مسیر.</span></div>
+                        <div><code>FH::name($path): string</code><span>نام پایه مسیر.</span></div>
+                        <div><code>FH::readJson($path)</code><span>خواندن JSON؛ در نبود فایل یا خطای parse مقدار null.</span></div>
+                        <div><code>FH::writeJson($path, array $data)</code><span>تبدیل آرایه به JSON خوانا با حفظ فارسی و ذخیره فایل.</span></div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head"><span>نمونه استفاده</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>use Core\Classes\FH;
+
+FH::writeJson('settings.json', [
+    'site_name' =&gt; 'وب‌سایت من',
+    'maintenance' =&gt; false
+]);
+
+$settings = FH::readJson('settings.json');</code></pre>
+                    </div>
+                    <div class="notice warning"><b>محدوده دسترسی</b>
+                        <p>FH مسیر ورودی را به Assets محدودسازی یا sanitize نمی‌کند. مسیرهای کنترل‌شده بدهید و هرگز ورودی خام کاربر را به مسیر فایل تبدیل نکنید.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="sh"><label>14 · کلاس‌ها</label>
+                    <h2>کلاس SH — مدیریت نشست</h2>
+                    <p>کلاس <code>Core\Classes\SH</code> پوششی ساده روی PHP Session است. نشست در config.php با session_start() آغاز می‌شود.</p>
+                    <div class="api-list">
+                        <div><code>SH::make(string $name, $value)</code><span>اگر کلید وجود نداشته باشد آن را می‌سازد و true؛ در غیر این صورت false.</span></div>
+                        <div><code>SH::show(string $name)</code><span>مقدار کلید یا false در صورت نبودن.</span></div>
+                        <div><code>SH::delete(string $name)</code><span>حذف کلید؛ true در صورت حذف.</span></div>
+                        <div><code>SH::has(string $name)</code><span>بررسی وجود کلید.</span></div>
+                        <div><code>SH::flash(string $name)</code><span>خواندن مقدار و حذف فوری آن؛ مناسب پیام یک‌بارمصرف.</span></div>
+                        <div><code>SH::ex(string $name, bool $login = false): bool</code><span>زمان اولیه را ثبت می‌کند؛ پس از انقضا کلید اصلی و کلید زمان را حذف و true می‌دهد.</span></div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head"><span>پیام یک‌بارمصرف</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>SH::make('notice', 'اطلاعات ذخیره شد');
+
+// در درخواست بعدی:
+$message = SH::flash('notice');
+if ($message !== false) echo e($message);</code></pre>
+                    </div>
+                    <div class="notice warning"><b>نکته درباره انقضا</b>
+                        <p>SH::ex در هر فراخوانی زمان فعالیت را به‌روزرسانی نمی‌کند؛ زمان اولیه را ثبت می‌کند و پس از گذشت بازه تعیین‌شده کلید را حذف می‌کند.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="db"><label>15 · کلاس‌ها</label>
+                    <h2>کلاس DB — پایگاه داده</h2>
+                    <p>کلاس <code>Core\Classes\DB</code> از PDO استفاده می‌کند. اتصال در connection.php ساخته و در core.php با <code>DB::setConnection($conn)</code> ثبت می‌شود. پیش از استفاده از متدهای DB این مرحله باید موفق باشد.</p>
+                    <div class="api-list">
+                        <div><code>DB::setConnection(PDO $conn): void</code><span>ثبت اتصال PDO؛ فقط یک بار قابل تنظیم است.</span></div>
+                        <div><code>DB::insert($table, array $data)</code><span>درج رکورد با placeholder و بررسی نام جدول/ستون.</span></div>
+                        <div><code>DB::get($table, bool $single=false, array $where=[], array $columns=['*'])</code><span>دریافت چند رکورد یا یک رکورد/null با single=true.</span></div>
+                        <div><code>DB::update($table, array $where, array $data)</code><span>ویرایش رکوردها؛ شرط where اجباری است.</span></div>
+                        <div><code>DB::delete($table, array $where)</code><span>حذف رکوردها؛ شرط where اجباری است.</span></div>
+                        <div><code>DB::paginate($table, int $page=1, array $where=[], array $columns=['*'])</code><span>صفحه‌بندی با POST_PERPAGE و خروجی data و meta.</span></div>
+                        <div><code>DB::search($table, string $keyword, array $columns, array $where=[], int $limit=10)</code><span>جست‌وجوی LIKE در ستون‌های تعیین‌شده؛ سقف limit برابر 100.</span></div>
+                        <div><code>DB::register($table, string $email, string $password, array $data=[]): bool</code><span>بررسی ایمیل تکراری، هش رمز با password_hash و درج کاربر.</span></div>
+                        <div><code>DB::login($table, string $email, string $password): bool</code><span>یافتن کاربر و password_verify؛ در موفقیت user و logged_in را در نشست قرار می‌دهد.</span></div>
+                        <div><code>DB::upload(array $file, string $path='', array $allowed=[...], int $maxSize=2097152): string</code><span>بررسی خطای آپلود، حجم و پسوند، ساخت مسیر در Assets و برگرداندن URL فایل.</span></div>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head"><span>دریافت کاربران</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>use Core\Classes\DB;
+
+$users = DB::get('users', false, ['status' =&gt; 1], ['id', 'name', 'email']);
+
+foreach ($users as $user) {
+    echo e($user['name']);
+}</code></pre>
+                    </div>
+                    <div class="code-block">
+                        <div class="code-head"><span>صفحه‌بندی و جست‌وجو</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>$page = DB::paginate('posts', 1, ['status' =&gt; 'published']);
+$posts = $page['data'];
+$lastPage = $page['meta']['last_page'];
+
+$found = DB::search('posts', 'Atrim', ['title', 'body'], ['status' =&gt; 1], 20);</code></pre>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="vh"><label>16 · کلاس‌ها</label>
+                    <h2>کلاس VH — اعتبارسنجی ورودی</h2>
+                    <p>کلاس <code>Core\Classes\VH</code> برای اعتبارسنجی داده فرم‌هاست. متد اصلی داده، قوانین، پیام سفارشی و نام نمایشی فیلدها را می‌گیرد.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>فرم ثبت‌نام</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>use Core\Classes\VH;
+
+$valid = VH::validation(
+    input(),
+    [
+        'name' =&gt; 'required|string|min:3|max:60',
+        'email' =&gt; 'required|email',
+        'age' =&gt; 'nullable|integer|min:18',
+        'password' =&gt; 'required|password:8',
+        'password_confirmation' =&gt; 'required'
+    ],
+    ['email.email' =&gt; 'فرمت ایمیل صحیح نیست.'],
+    ['name' =&gt; 'نام', 'email' =&gt; 'ایمیل', 'age' =&gt; 'سن']
+);
+
+if (!$valid) {
+    $errors = VH::$message;
+}</code></pre>
+                    </div>
+                    <p><code>VH::validation()</code> در موفقیت true و در صورت خطا false می‌دهد. خطاها در <code>VH::$message</code> با کلید نام فیلد ذخیره می‌شوند. <code>VH::fails()</code> وجود خطا را بررسی می‌کند.</p>
+                    <h3>قوانین نسخه 1</h3>
+                    <div class="rule-grid">
+                        <div><code>required</code><span>فیلد باید مقدار داشته باشد.</span></div>
+                        <div><code>nullable</code><span>فیلد خالی از بررسی‌های دیگر عبور می‌کند.</span></div>
+                        <div><code>bail</code><span>توقف پس از اولین خطای همان فیلد.</span></div>
+                        <div><code>string</code><span>مقدار رشته باشد.</span></div>
+                        <div><code>numeric / integer</code><span>عدد اعشاری یا صحیح.</span></div>
+                        <div><code>boolean / array</code><span>نوع بولی یا آرایه.</span></div>
+                        <div><code>email / url / ip</code><span>بررسی قالب ایمیل، URL و IP.</span></div>
+                        <div><code>date</code><span>تاریخ دقیق با قالب YYYY-MM-DD.</span></div>
+                        <div><code>min:n / max:n</code><span>حداقل/حداکثر طول، مقدار یا تعداد آیتم.</span></div>
+                        <div><code>between:a,b</code><span>قرار گرفتن اندازه یا مقدار بین دو حد.</span></div>
+                        <div><code>size:n / digits:n</code><span>اندازه یا تعداد رقم دقیق.</span></div>
+                        <div><code>same:field</code><span>برابری با فیلد دیگر.</span></div>
+                        <div><code>confirmed</code><span>برابری با field_confirmation.</span></div>
+                        <div><code>different:field</code><span>تفاوت با فیلد دیگر.</span></div>
+                        <div><code>in:a,b / not_in:a,b</code><span>مقدار باید داخل/خارج گزینه‌ها باشد.</span></div>
+                        <div><code>regex / not_regex</code><span>تطبیق یا عدم تطبیق با الگوی regex.</span></div>
+                        <div><code>english / persian</code><span>محدودسازی به حروف انگلیسی یا فارسی.</span></div>
+                        <div><code>alpha_num / alpha_dash</code><span>حروف/عدد یا حروف/عدد/خط تیره/زیرخط.</span></div>
+                        <div><code>mobile</code><span>شماره با الگوی 09 و 11 رقم.</span></div>
+                        <div><code>national_code</code><span>کد ملی 10 رقمی با رقم کنترل.</span></div>
+                        <div><code>password</code><span>حداقل طول، حروف کوچک و بزرگ انگلیسی، عدد و نماد.</span></div>
+                    </div>
+                    <div class="notice info"><b>ساختار قوانین</b>
+                        <p>قوانین را با | جدا کنید؛ مانند <code>required|string|min:3</code>. برای پارامتر چندگانه از دونقطه استفاده کنید؛ مانند <code>between:3,20</code>. می‌توانید قوانین را به شکل آرایه رشته‌ها نیز ارسال کنید. پیام سفارشی با کلید field.rule یا نام قانون تعریف می‌شود.</p>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="cli"><label>17 · ابزار توسعه</label>
+                    <h2>دستورهای خط فرمان</h2>
+                    <p>فایل <code>atrim</code> در ریشه پروژه ابزار CLI ساده‌ای برای ساخت فایل صفحه است. دستورها را از ریشه پروژه اجرا کنید.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>ساخت صفحه عمومی</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>php atrim make:page about</code></pre>
+                    </div>
+                    <p>فایل <code>Pages/about.atrim.php</code> ساخته می‌شود.</p>
+                    <div class="code-block">
+                        <div class="code-head"><span>ساخت صفحه مدیریت</span><button class="copy-code">کپی کد</button></div>
+                        <pre><code>php atrim make:adminpage dashboard</code></pre>
+                    </div>
+                    <p>فایل <code>Admin/dashboard.atrim.php</code> ساخته می‌شود. ابزار فعلی اعتبارسنجی کامل نام فایل یا ساخت پوشه تو در تو را انجام نمی‌دهد؛ ورودی را خودتان کنترل کنید.</p>
+                </section>
+
+                <section class="doc-section" id="security"><label>18 · کیفیت و امنیت</label>
+                    <h2>چک‌لیست امنیتی</h2>
+                    <p>Atrim ابزارهای پایه‌ای در اختیار می‌گذارد، اما امنیت نهایی برنامه به نحوه استفاده از آن‌ها و کد توسعه‌دهنده وابسته است.</p>
+                    <ul class="checks">
+                        <li>برای نمایش داده کاربر در HTML از <code>e()</code> استفاده کنید.</li>
+                        <li>برای مقادیر SQL از prepared statements استفاده کنید؛ نام جدول و ستون را از ورودی کاربر نگیرید.</li>
+                        <li>رمز را به‌صورت متن ساده ذخیره نکنید؛ DB::register از password_hash استفاده می‌کند.</li>
+                        <li>اعتبارسنجی سمت سرور را برای تمام فرم‌ها انجام دهید.</li>
+                        <li>برای عملیات تغییردهنده، CSRF را در سطح برنامه پیاده‌سازی کنید؛ ابزار داخلی CSRF در نسخه 1 وجود ندارد.</li>
+                        <li>مجوز نقش‌ها و دسترسی پنل را خودتان کنترل کنید؛ /admin به‌تنهایی محافظت‌شده نیست.</li>
+                        <li>دسترسی مستقیم وب به .env و فایل‌های داخلی Core را محدود کنید.</li>
+                        <li>فایل آپلودی را فقط با اتکا به پسوند قابل اعتماد ندانید.</li>
+                        <li>در محیط عملیاتی نمایش خطاهای حساس و اطلاعات اتصال دیتابیس را محدود کنید.</li>
+                    </ul>
+                </section>
+
+                <section class="doc-section" id="troubleshooting"><label>19 · عیب‌یابی</label>
+                    <h2>رفع خطاهای رایج</h2>
+                    <div class="faq">
+                        <details open>
+                            <summary>php: command not found</summary>
+                            <p>PHP CLI نصب نیست یا در PATH قرار ندارد. نصب PHP را بررسی و <code>php -v</code> را اجرا کنید.</p>
+                        </details>
+                        <details>
+                            <summary>خطای Syntax هنگام اجرای Installer</summary>
+                            <p>نسخه PHP خط فرمان را بررسی کنید؛ کد به PHP 8.0 یا بالاتر نیاز دارد. نسخه CLI ممکن است با نسخه وب‌سرور فرق داشته باشد.</p>
+                        </details>
+                        <details>
+                            <summary>مسیرهای سایت 404 می‌شوند</summary>
+                            <p>فعال بودن mod_rewrite و اجازه استفاده از .htaccess را بررسی کنید. APP_URL و DocumentRoot باید با مسیر پروژه هماهنگ باشند.</p>
+                        </details>
+                        <details>
+                            <summary>خطای اتصال دیتابیس</summary>
+                            <p>وجود دیتابیس، میزبان، نام کاربری، رمز، پورت و فعال بودن PDO driver را بررسی کنید. محل ساخت اتصال Core/Connection/connection.php است.</p>
+                        </details>
+                        <details>
+                            <summary>undefined function mb_...</summary>
+                            <p>افزونه mbstring را برای نسخه PHP مورد استفاده وب‌سرور فعال کنید.</p>
+                        </details>
+                        <details>
+                            <summary>صفحه جدید پیدا نمی‌شود</summary>
+                            <p>عضو اول Route باید با نام فایل در Pages یا Admin و پسوند .atrim.php مطابقت داشته باشد.</p>
+                        </details>
+                        <details>
+                            <summary>Cannot modify header information</summary>
+                            <p>go() باید پیش از هر خروجی HTML یا فاصله خارج از PHP اجرا شود؛ این تابع هدر Location می‌فرستد.</p>
+                        </details>
+                    </div>
+                </section>
+
+                <section class="doc-section" id="versions"><label>20 · نسخه‌بندی</label>
+                    <h2>تاریخچه نسخه‌ها</h2>
+                    <p>این بخش برای ثبت تغییرات هر انتشار است. نسخه Installer بررسی‌شده و این مستندات <b>1.0.0</b> هستند.</p>
+                    <article class="release">
+                        <div class="release-head"><strong>v1.0.0</strong><span>نسخه پایه · 2026</span><i>نسخه فعلی</i></div>
+                        <p>اولین نسخه مستندات بر اساس Installer موجود.</p>
+                        <h3>قابلیت‌های موجود</h3>
+                        <ul>
+                            <li>نصب تعاملی و ساختار اولیه پروژه</li>
+                            <li>Routeهای عمومی و مسیرهای بخش Admin</li>
+                            <li>توابع URL، Assets، ورودی‌ها و احراز هویت</li>
+                            <li>کلاس‌های FH، SH، DB و VH</li>
+                            <li>ابزار CLI برای ساخت صفحه</li>
+                            <li>بارگذاری ساده فایل‌های Plugin</li>
+                        </ul>
+                        <h3>موارد قابل پیگیری برای نسخه بعد</h3>
+                        <ul>
+                            <li>اصلاح خروجی DB::insert و DB::delete</li>
+                            <li>مدیریت امن خطای اتصال دیتابیس</li>
+                            <li>عدم چاپ رمز دیتابیس در Installer</li>
+                            <li>افزودن CSRF و کنترل مجوزها</li>
+                            <li>تکمیل سیستم پلاگین و ابزار CLI</li>
+                        </ul>
+                    </article>
+
+                <footer class="footer">
+                    <div><img src="assets/images/atrim-logo.svg" alt=""><b>Atrim</b><small>مستندات نسخه 1.0.0</small></div>
+                    <p>همراه با رشد فریم‌ورک به‌روزرسانی می‌شود.</p><a href="#intro">بازگشت به بالا ↑</a>
+                </footer>
+            </main>
+        </div>
+        <script src="assets/js/script.js"></script>
+    </body>
+</html>
