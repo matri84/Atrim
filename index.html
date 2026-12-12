@@ -39,6 +39,11 @@
                         <a class="nav-link" href="#fh">کلاس FH · فایل‌ها</a><a class="nav-link" href="#sh">کلاس SH · نشست</a><a class="nav-link" href="#db">کلاس DB · دیتابیس</a><a class="nav-link" href="#vh">کلاس VH · اعتبارسنجی</a>
                     </div>
                 </div>
+                <div class="nav-group"><button class="group-title">افزونه‌ها<span>⌄</span></button>
+                    <div class="children">
+                        <a class="nav-link" href="#AtrimDate">AtrimDate</a>
+                    </div>
+                </div>
                 <div class="nav-group"><button class="group-title">توسعه و نگهداری <span>⌄</span></button>
                     <div class="children">
                         <a class="nav-link" href="#cli">دستورهای CLI</a><a class="nav-link" href="#security">امنیت</a><a class="nav-link" href="#troubleshooting">رفع خطا</a><a class="nav-link" href="#versions">تاریخچه نسخه‌ها</a>
@@ -50,7 +55,7 @@
         <div class="page">
             <header class="topbar"><button id="open" class="icon-btn">☰</button>
                 <div class="crumb">Atrim <span>/</span> <b id="crumb">معرفی Atrim</b></div>
-                <div class="top-actions"><a href="#versions">تغییرات نسخه</a><a class="download" href="" target="_blank" rel="noopener">دانلود Atrim ↓</a></div>
+                <div class="top-actions"><a href="#versions">تغییرات نسخه</a><a class="download" href="https://github.com/matri84/Atrim/releases/latest" target="_blank" rel="noopener">دانلود Atrim ↓</a></div>
             </header>
             <main class="content">
                 <section class="doc-section hero" id="intro">
@@ -672,6 +677,180 @@ if (!$valid) {
                         </details>
                     </div>
                 </section>
+
+                
+<section class="doc-section" id="AtrimDate">
+    <label>16 · کلاس‌ها</label>
+
+    <h2>کلاس AtrimDate — مدیریت تاریخ و زمان شمسی</h2>
+
+    <p>
+        کلاس <code>Plugin\AtrimDate</code> یک ابزار مستقل
+        برای مدیریت تاریخ و زمان در Atrim است. این کلاس
+        امکان تبدیل تاریخ میلادی به شمسی، نمایش تاریخ و ساعت،
+        دریافت اطلاعات تقویمی، مدیریت منطقه زمانی و تبدیل
+        اعداد فارسی و انگلیسی را فراهم می‌کند.
+        تمام متدهای عمومی این کلاس به صورت استاتیک قابل استفاده
+        هستند و برای استفاده از آن نیازی به ساخت نمونه نیست.
+    </p>
+
+    <p>
+        منطقه زمانی پیش‌فرض کلاس <code>Asia/Tehran</code> است.
+        برای استفاده از کلاس، ابتدا باید فایل آن بارگذاری شود
+        و سپس Namespace مربوط به آن فراخوانی شود.
+    </p>
+
+    <div class="api-list">
+        <div>
+            <code>AtrimDate::setTimezone(string $timezone): void</code>
+            <span>تنظیم منطقه زمانی برای محاسبه و نمایش تاریخ و ساعت.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::getTimezone(): string</code>
+            <span>دریافت منطقه زمانی تنظیم‌شده.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::now(string $format='Y/m/d H:i:s', bool $persian=true): string</code>
+            <span>دریافت تاریخ و ساعت شمسی لحظه‌ای؛ در هر بار اجرا مقدار جدید محاسبه می‌شود.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::toJalali($date=null, string $part='all', bool $persian=true)</code>
+            <span>تبدیل تاریخ میلادی به شمسی و دریافت تمام اطلاعات یا بخش مشخصی از تاریخ مانند سال، ماه، روز، ساعت و دقیقه.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::format($date=null, string $format='Y/m/d H:i:s', bool $persian=true): string</code>
+            <span>نمایش تاریخ و زمان شمسی با قالب دلخواه.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::date($date=null, string $format='Y/m/d', bool $persian=true): string</code>
+            <span>نمایش فقط تاریخ شمسی بدون ساعت.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::time($date=null, string $format='H:i:s', bool $persian=true): string</code>
+            <span>نمایش ساعت، دقیقه و ثانیه بدون تاریخ.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::toGregorian(int $year, int $month, int $day): array</code>
+            <span>تبدیل تاریخ شمسی به تاریخ میلادی و دریافت سال، ماه و روز میلادی.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::monthName(int $month): string</code>
+            <span>دریافت نام ماه شمسی بر اساس شماره ماه.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::weekdayName($date=null): string</code>
+            <span>دریافت نام روز هفته یک تاریخ مشخص یا تاریخ جاری.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::daysInMonth(int $year, int $month): int</code>
+            <span>دریافت تعداد روزهای یک ماه شمسی با در نظر گرفتن سال کبیسه.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::isLeapYear(int $year): bool</code>
+            <span>بررسی کبیسه بودن سال شمسی.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::timestamp($date=null): int</code>
+            <span>دریافت Unix Timestamp تاریخ مشخص یا زمان فعلی.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::info($date=null): array</code>
+            <span>دریافت تمام اطلاعات تاریخ شمسی به صورت آرایه با اعداد انگلیسی.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::persianNumbers(string $value): string</code>
+            <span>تبدیل اعداد انگلیسی به اعداد فارسی.</span>
+        </div>
+
+        <div>
+            <code>AtrimDate::englishNumbers(string $value): string</code>
+            <span>تبدیل اعداد فارسی و عربی به اعداد انگلیسی.</span>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>استفاده از کلاس</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>use Plugin\AtrimDate;
+
+// تاریخ و ساعت فعلی
+echo AtrimDate::now();
+
+// فقط تاریخ
+echo AtrimDate::date();
+
+// فقط ساعت
+echo AtrimDate::time();
+
+// دریافت نام ماه
+echo AtrimDate::monthName(9);
+
+// تبدیل تاریخ میلادی به شمسی
+echo AtrimDate::toJalali(
+    '2026-12-12',
+    'date'
+);</code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>دریافت اطلاعات کامل تاریخ</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>use Plugin\AtrimDate;
+
+$date = AtrimDate::info();
+
+echo $date['year'];
+echo $date['month'];
+echo $date['day'];
+
+echo $date['month_name'];
+echo $date['weekday_name'];
+
+echo $date['time'];</code></pre>
+    </div>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>قالب‌بندی اختصاصی</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>use Plugin\AtrimDate;
+
+echo AtrimDate::format(
+    null,
+    'l d F Y - H:i'
+);
+
+// شنبه ۲۱ آذر ۱۴۰۵ - ۱۱:۳۰</code></pre>
+    </div>
+
+    <a class="download" href="https://github.com/matri84/AtrimDate/releases/latest" target="_blank" rel="noopener">دانلود AtrimDate</a>
+
+    <p>
+        <strong>نکته:</strong>
+        ورودی تاریخ در متدهای تبدیل باید تاریخ میلادی معتبر،
+        Timestamp یا شیء DateTime باشد. منطقه زمانی در محاسبه
+        تاریخ جاری و تبدیل زمان ورودی مؤثر است.
+    </p>
+</section>
 
                 <section class="doc-section" id="versions"><label>20 · نسخه‌بندی</label>
                     <h2>تاریخچه نسخه‌ها</h2>
