@@ -42,6 +42,7 @@
                 <div class="nav-group"><button class="group-title">افزونه‌ها<span>⌄</span></button>
                     <div class="children">
                         <a class="nav-link" href="#AtrimDate">AtrimDate</a>
+                        <a class="nav-link" href="#AtrimAPI">AtrimAPI</a>
                     </div>
                 </div>
                 <div class="nav-group"><button class="group-title">توسعه و نگهداری <span>⌄</span></button>
@@ -850,6 +851,1310 @@ echo AtrimDate::format(
     </p>
 
     <a class="download" href="https://github.com/matri84/AtrimDate/releases/latest" target="_blank" rel="noopener">دانلود AtrimDate</a>
+</section>
+
+                
+<section class="doc-section" id="atrim-api">
+    <label>17 · کلاس‌ها</label>
+
+    <h2>کلاس AtrimAPI — توسعه و مدیریت API در Atrim</h2>
+
+    <p>
+        کلاس <code>Plugin\AtrimAPI</code> یک ابزار مستقل برای
+        ایجاد و مدیریت رابط‌های برنامه‌نویسی (REST API) در
+        فریم‌ورک Atrim است. این افزونه امکاناتی مانند تعریف
+        مسیرهای API، دریافت اطلاعات درخواست، پردازش داده‌های
+        JSON، مدیریت پاسخ‌های HTTP، اعتبارسنجی اطلاعات،
+        Middleware، احراز هویت با Bearer Token و تنظیم CORS
+        را در اختیار توسعه‌دهنده قرار می‌دهد.
+    </p>
+
+    <p>
+        با استفاده از AtrimAPI می‌توانید بدون نیاز به ساخت
+        سیستم مسیریابی مجزا، APIهای موردنیاز پروژه خود را
+        توسعه دهید. مسیرهای API در کنار صفحات معمولی Atrim
+        فعالیت می‌کنند و به‌صورت پیش‌فرض از پیشوند
+        <code>/api</code> استفاده می‌کنند.
+    </p>
+
+    <p>
+        تمام متدهای عمومی کلاس <code>AtrimAPI</code> به‌صورت
+        استاتیک قابل استفاده هستند. برای مدیریت اطلاعات
+        درخواست نیز یک نمونه از کلاس <code>AtrimAPIRequest</code>
+        در اختیار Callback مسیرها قرار می‌گیرد.
+        پاسخ‌ها توسط کلاس <code>AtrimAPIResponse</code>
+        مدیریت و ارسال می‌شوند.
+    </p>
+
+    <h3>ساختار کلاس‌ها</h3>
+
+    <div class="api-list">
+        <div>
+            <code>Plugin\AtrimAPI</code>
+            <span>کلاس اصلی افزونه برای تعریف مسیرها، تنظیمات، Middleware، اعتبارسنجی و تولید پاسخ API.</span>
+        </div>
+
+        <div>
+            <code>Plugin\AtrimAPIRequest</code>
+            <span>مدیریت اطلاعات درخواست HTTP، هدرها، پارامترها، Query String و داده‌های ارسالی.</span>
+        </div>
+
+        <div>
+            <code>Plugin\AtrimAPIResponse</code>
+            <span>ساخت و ارسال پاسخ‌های JSON، متنی و پاسخ‌های بدون محتوا با کد وضعیت HTTP.</span>
+        </div>
+    </div>
+
+    <h3>نصب و فعال‌سازی</h3>
+
+    <p>
+        ابتدا پوشه افزونه را در مسیر
+        <code>Core/Plugin/AtrimAPI/</code> قرار دهید.
+        سپس فایل اصلی آن را در پروژه بارگذاری کنید.
+        در نسخه فعلی، بارگذاری افزونه به‌صورت دستی انجام می‌شود
+        و به Composer نیاز ندارد.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>بارگذاری و تنظیم اولیه</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>require_once __DIR__ . '/Core/atrix.php';
+
+require_once __DIR__ . '/Core/Plugin/AtrimAPI/AtrimAPI.php';
+
+use Plugin\AtrimAPI;
+
+// تنظیمات اولیه API
+AtrimAPI::configure([
+    'base_path' => '/api',
+    'debug' => false
+]);
+
+// تعریف مسیرهای API در این قسمت
+
+// اجرای درخواست‌های API
+if (AtrimAPI::dispatch()) {
+    exit;
+}
+
+// اجرای Router صفحات معمولی Atrim
+</code></pre>
+    </div>
+
+    <p>
+        <strong>نکته مهم:</strong>
+        متد <code>dispatch()</code> باید پس از تعریف مسیرهای API
+        و پیش از اجرای Router صفحات عادی Atrim فراخوانی شود.
+        این متد فقط درخواست‌هایی را مدیریت می‌کند که با مسیر پایه
+        API مطابقت داشته باشند. در غیر این صورت مقدار
+        <code>false</code> برمی‌گرداند تا پردازش عادی Atrim ادامه پیدا کند.
+    </p>
+
+    <h3>تنظیمات اصلی</h3>
+
+    <div class="api-list">
+        <div>
+            <code>AtrimAPI::configure(array $config): void</code>
+            <span>تنظیم مسیر پایه، حالت اشکال‌زدایی و تنظیمات CORS برای تمام درخواست‌های API.</span>
+        </div>
+
+        <div>
+            <code>base_path</code>
+            <span>تعیین پیشوند مسیرهای API. مقدار پیش‌فرض <code>/api</code> است.</span>
+        </div>
+
+        <div>
+            <code>debug</code>
+            <span>فعال یا غیرفعال کردن نمایش جزئیات خطاهای داخلی. در محیط انتشار باید غیرفعال باشد.</span>
+        </div>
+
+        <div>
+            <code>cors</code>
+            <span>تنظیم دسترسی دامنه‌ها، متدهای HTTP، هدرهای مجاز و ارسال اعتبارنامه‌ها.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::dispatch(): bool</code>
+            <span>بررسی درخواست فعلی، پیدا کردن مسیر مناسب، اجرای Middleware و ارسال پاسخ API.</span>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>تنظیم پیشرفته API</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::configure([
+    'base_path' => '/api',
+    'debug' => false,
+
+    'cors' => [
+        'enabled' => true,
+
+        'origins' => [
+            'https://example.com',
+            'http://localhost:5173'
+        ],
+
+        'methods' => [
+            'GET',
+            'POST',
+            'PUT',
+            'PATCH',
+            'DELETE',
+            'OPTIONS'
+        ],
+
+        'headers' => [
+            'Content-Type',
+            'Authorization',
+            'Accept'
+        ],
+
+        'credentials' => false
+    ]
+]);</code></pre>
+    </div>
+
+    <h3>۱. تعریف مسیرهای API</h3>
+
+    <p>
+        برای تعریف مسیرهای API از متدهای HTTP کلاس
+        <code>AtrimAPI</code> استفاده می‌شود.
+        هر مسیر شامل آدرس، یک Callback و در صورت نیاز
+        فهرستی از Middlewareها است.
+    </p>
+
+    <div class="api-list">
+        <div>
+            <code>AtrimAPI::get(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>تعریف مسیر GET برای دریافت اطلاعات از API.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::post(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>تعریف مسیر POST برای ایجاد اطلاعات یا ارسال داده.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::put(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>تعریف مسیر PUT برای جایگزینی یا ویرایش اطلاعات یک منبع.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::patch(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>تعریف مسیر PATCH برای ویرایش بخشی از اطلاعات.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::delete(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>تعریف مسیر DELETE برای حذف اطلاعات.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::options(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر OPTIONS. در نسخه فعلی درخواست OPTIONS در dispatch به‌صورت عمومی با پاسخ 204 مدیریت می‌شود.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::any(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>تعریف مسیری که تمام متدهای HTTP پشتیبانی‌شده را می‌پذیرد.</span>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>تعریف مسیرهای مختلف</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>use Plugin\AtrimAPI;
+
+// دریافت اطلاعات
+AtrimAPI::get('/users', function ($request, $params) {
+    return AtrimAPI::success([
+        'users' => []
+    ]);
+});
+
+// ثبت اطلاعات
+AtrimAPI::post('/users', function ($request, $params) {
+    return AtrimAPI::success(
+        $request->all(),
+        'اطلاعات دریافت شد.',
+        201
+    );
+});
+
+// ویرایش کامل
+AtrimAPI::put('/users/{id}', function ($request, $params) {
+    return AtrimAPI::success([
+        'id' => $request->param('id')
+    ]);
+});
+
+// ویرایش بخشی از اطلاعات
+AtrimAPI::patch('/users/{id}', function ($request, $params) {
+    return AtrimAPI::success([
+        'id' => $request->param('id'),
+        'changes' => $request->all()
+    ]);
+});
+
+// حذف اطلاعات
+AtrimAPI::delete('/users/{id}', function ($request, $params) {
+    return AtrimAPI::success([
+        'deleted_id' => $request->param('id')
+    ]);
+});</code></pre>
+    </div>
+
+    <h3>۲. پارامترهای مسیر (Route Parameters)</h3>
+
+    <p>
+        برای دریافت شناسه یا مقادیر متغیر در آدرس API،
+        می‌توانید از پارامترهای داخل آکولاد استفاده کنید.
+        نام پارامتر در اختیار Callback قرار می‌گیرد و از طریق
+        متدهای <code>param()</code> و <code>params()</code>
+        قابل دریافت است.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>دریافت پارامتر مسیر</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::get('/users/{id}', function ($request, $params) {
+
+    $id = $request->param('id');
+
+    return AtrimAPI::success([
+        'user_id' => $id
+    ]);
+
+});</code></pre>
+    </div>
+
+    <p>
+        برای مثال درخواست زیر پارامتر <code>id</code> را برابر
+        ۱۵ قرار می‌دهد:
+    </p>
+
+    <pre><code>GET /api/users/15</code></pre>
+
+    <p>
+        امکان تعریف چند پارامتر در یک مسیر نیز وجود دارد:
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>چند پارامتر در یک مسیر</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::get(
+    '/users/{userId}/posts/{postId}',
+    function ($request, $params) {
+
+        return AtrimAPI::success([
+            'user_id' => $request->param('userId'),
+            'post_id' => $request->param('postId')
+        ]);
+
+    }
+);</code></pre>
+    </div>
+
+    <h3>۳. کلاس AtrimAPIRequest — مدیریت درخواست</h3>
+
+    <p>
+        اولین آرگومان Callback تمام مسیرها یک شیء از کلاس
+        <code>AtrimAPIRequest</code> است.
+        این کلاس دسترسی به اطلاعات درخواست HTTP را ساده می‌کند
+        و نیاز به استفاده مستقیم از متغیرهای سراسری PHP را
+        در کدهای API کاهش می‌دهد.
+    </p>
+
+    <div class="api-list">
+        <div>
+            <code>$request->method(): string</code>
+            <span>دریافت متد HTTP درخواست مانند GET، POST، PUT و DELETE.</span>
+        </div>
+
+        <div>
+            <code>$request->path(): string</code>
+            <span>دریافت مسیر درخواست بدون Query String.</span>
+        </div>
+
+        <div>
+            <code>$request->header(string $name, mixed $default = null): mixed</code>
+            <span>دریافت مقدار یک هدر HTTP؛ در صورت نبود هدر، مقدار پیش‌فرض برگردانده می‌شود.</span>
+        </div>
+
+        <div>
+            <code>$request->query(?string $key = null, mixed $default = null): mixed</code>
+            <span>دریافت تمام پارامترهای Query String یا مقدار یک پارامتر مشخص.</span>
+        </div>
+
+        <div>
+            <code>$request->input(?string $key = null, mixed $default = null): mixed</code>
+            <span>دریافت ورودی‌های درخواست شامل Query String و اطلاعات بدنه درخواست. در صورت وجود کلید مشترک، مقدار بدنه درخواست اولویت دارد.</span>
+        </div>
+
+        <div>
+            <code>$request->json(): array</code>
+            <span>دریافت اطلاعات بدنه درخواست در قالب JSON.</span>
+        </div>
+
+        <div>
+            <code>$request->all(): array</code>
+            <span>دریافت تمام ورودی‌های درخواست.</span>
+        </div>
+
+        <div>
+            <code>$request->only(array $keys): array</code>
+            <span>دریافت فقط فیلدهای مشخص‌شده از ورودی‌ها.</span>
+        </div>
+
+        <div>
+            <code>$request->except(array $keys): array</code>
+            <span>دریافت تمام ورودی‌ها به‌جز فیلدهای مشخص‌شده.</span>
+        </div>
+
+        <div>
+            <code>$request->bearerToken(): ?string</code>
+            <span>استخراج توکن از هدر Authorization با قالب Bearer.</span>
+        </div>
+
+        <div>
+            <code>$request->isJson(): bool</code>
+            <span>بررسی اینکه Content-Type درخواست از نوع JSON باشد.</span>
+        </div>
+
+        <div>
+            <code>$request->ip(): ?string</code>
+            <span>دریافت آدرس IP درخواست از اطلاعات سرور.</span>
+        </div>
+
+        <div>
+            <code>$request->params(): array</code>
+            <span>دریافت تمام پارامترهای تعریف‌شده در مسیر.</span>
+        </div>
+
+        <div>
+            <code>$request->param(string $key, mixed $default = null): mixed</code>
+            <span>دریافت مقدار یک پارامتر مسیر مانند شناسه کاربر.</span>
+        </div>
+    </div>
+
+    <h3>دریافت Query String</h3>
+
+    <p>
+        برای دریافت پارامترهایی که از طریق آدرس ارسال شده‌اند،
+        از متد <code>query()</code> استفاده کنید.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>مثال دریافت Query</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::get('/products', function ($request) {
+
+    $page = $request->query('page', 1);
+    $search = $request->query('search', '');
+
+    return AtrimAPI::success([
+        'page' => $page,
+        'search' => $search
+    ]);
+
+});</code></pre>
+    </div>
+
+    <p>درخواست نمونه:</p>
+
+    <pre><code>GET /api/products?page=2&amp;search=phone</code></pre>
+
+    <h3>دریافت اطلاعات JSON</h3>
+
+    <p>
+        برای ارسال اطلاعات از فرانت‌اند، می‌توانید بدنه درخواست
+        را با فرمت JSON ارسال کنید. افزونه اطلاعات را پردازش
+        کرده و از طریق متدهای <code>input()</code> و
+        <code>json()</code> در اختیار شما قرار می‌دهد.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>پردازش اطلاعات JSON</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::post('/register', function ($request) {
+
+    $data = $request->json();
+
+    return AtrimAPI::success([
+        'name' => $data['name'] ?? null,
+        'email' => $data['email'] ?? null
+    ]);
+
+});</code></pre>
+    </div>
+
+    <p>
+        در نسخه فعلی، پردازش JSON و فرم‌های
+        <code>application/x-www-form-urlencoded</code>
+        انجام می‌شود. برای درخواست‌های multipart و آپلود فایل
+        باید از سازوکار اختصاصی فایل در نسخه توسعه‌یافته افزونه
+        استفاده شود.
+    </p>
+
+    <h3>۴. کلاس AtrimAPIResponse — مدیریت پاسخ</h3>
+
+    <p>
+        برای ارسال پاسخ استاندارد، می‌توانید از متدهای آماده
+        کلاس اصلی یا کلاس <code>AtrimAPIResponse</code> استفاده کنید.
+        این کلاس مسئول تعیین کد وضعیت HTTP، تنظیم هدرها و
+        ارسال محتوای پاسخ است.
+    </p>
+
+    <div class="api-list">
+        <div>
+            <code>AtrimAPI::json(mixed $data, int $status = 200, array $headers = []): AtrimAPIResponse</code>
+            <span>ساخت پاسخ JSON با کد وضعیت و هدرهای دلخواه.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::success(mixed $data = null, string $message = 'عملیات با موفقیت انجام شد.', int $status = 200): AtrimAPIResponse</code>
+            <span>ساخت پاسخ موفق با ساختار یکسان شامل success، message و data.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::error(string $message, int $status = 400, mixed $errors = null): AtrimAPIResponse</code>
+            <span>ساخت پاسخ خطا با پیام، کد وضعیت و اطلاعات تکمیلی خطا.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::notFound(string $message = 'اطلاعات موردنظر پیدا نشد.'): AtrimAPIResponse</code>
+            <span>ساخت پاسخ خطای 404 برای منابع یا اطلاعات پیدا نشده.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::unauthorized(string $message = 'دسترسی غیرمجاز است.'): AtrimAPIResponse</code>
+            <span>ساخت پاسخ 401 برای درخواست‌هایی که احراز هویت نشده‌اند.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::forbidden(string $message = 'اجازه دسترسی ندارید.'): AtrimAPIResponse</code>
+            <span>ساخت پاسخ 403 برای درخواست‌هایی که مجوز دسترسی ندارند.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPIResponse::json(mixed $data, int $status = 200, array $headers = []): self</code>
+            <span>ساخت پاسخ JSON از طریق کلاس پاسخ.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPIResponse::text(string $text, int $status = 200, array $headers = []): self</code>
+            <span>ساخت پاسخ متنی با Content-Type مناسب.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPIResponse::empty(int $status = 204): self</code>
+            <span>ساخت پاسخ بدون بدنه، برای وضعیت‌هایی مانند 204.</span>
+        </div>
+
+        <div>
+            <code>$response->send(): void</code>
+            <span>ارسال پاسخ، تنظیم هدرها و کد وضعیت HTTP.</span>
+        </div>
+    </div>
+
+    <h3>ساخت پاسخ موفق</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>پاسخ استاندارد موفق</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::get('/profile', function ($request) {
+
+    return AtrimAPI::success([
+        'id' => 15,
+        'name' => 'Ali',
+        'email' => 'ali@example.com'
+    ], 'اطلاعات کاربر دریافت شد.');
+
+});</code></pre>
+    </div>
+
+    <p>ساختار پاسخ:</p>
+
+    <pre><code>{
+    "success": true,
+    "message": "اطلاعات کاربر دریافت شد.",
+    "data": {
+        "id": 15,
+        "name": "Ali",
+        "email": "ali@example.com"
+    }
+}</code></pre>
+
+    <h3>تعیین کد وضعیت HTTP</h3>
+
+    <p>
+        می‌توانید با استفاده از پارامتر سوم متد
+        <code>success()</code> یا پارامتر دوم متد
+        <code>json()</code> کد وضعیت پاسخ را مشخص کنید.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>پاسخ با وضعیت 201</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>return AtrimAPI::success(
+    [
+        'id' => 25
+    ],
+    'اطلاعات با موفقیت ایجاد شد.',
+    201
+);</code></pre>
+    </div>
+
+    <h3>ارسال پاسخ با هدر اختصاصی</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>هدرهای سفارشی</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>return AtrimAPI::json(
+    [
+        'success' => true,
+        'version' => '1.0'
+    ],
+    200,
+    [
+        'X-API-Version' => '1.0'
+    ]
+);</code></pre>
+    </div>
+
+    <h3>۵. اعتبارسنجی اطلاعات (Validation)</h3>
+
+    <p>
+        متد <code>validate()</code> برای بررسی اطلاعات ورودی
+        و اطمینان از معتبر بودن مقادیر استفاده می‌شود.
+        این متد آرایه اطلاعات و قوانین اعتبارسنجی را دریافت
+        می‌کند و در صورت معتبر بودن، اطلاعات را برمی‌گرداند.
+    </p>
+
+    <div class="api-list">
+        <div>
+            <code>AtrimAPI::validate(array $data, array $rules): array</code>
+            <span>بررسی فیلدها بر اساس قوانین تعیین‌شده و بازگرداندن اطلاعات در صورت عبور از اعتبارسنجی.</span>
+        </div>
+    </div>
+
+    <p>قوانین پشتیبانی‌شده در نسخه فعلی:</p>
+
+    <div class="api-list">
+        <div>
+            <code>required</code>
+            <span>فیلد باید وجود داشته باشد و خالی نباشد.</span>
+        </div>
+
+        <div>
+            <code>string</code>
+            <span>مقدار باید از نوع رشته باشد.</span>
+        </div>
+
+        <div>
+            <code>integer</code>
+            <span>مقدار باید یک عدد صحیح معتبر باشد.</span>
+        </div>
+
+        <div>
+            <code>numeric</code>
+            <span>مقدار باید عددی باشد.</span>
+        </div>
+
+        <div>
+            <code>email</code>
+            <span>مقدار باید یک نشانی ایمیل معتبر باشد.</span>
+        </div>
+
+        <div>
+            <code>min:3</code>
+            <span>حداقل مقدار عددی یا طول رشته را مشخص می‌کند.</span>
+        </div>
+
+        <div>
+            <code>max:50</code>
+            <span>حداکثر مقدار عددی یا طول رشته را مشخص می‌کند.</span>
+        </div>
+
+        <div>
+            <code>boolean</code>
+            <span>مقدار باید یکی از مقادیر منطقی پشتیبانی‌شده باشد.</span>
+        </div>
+
+        <div>
+            <code>in:a,b,c</code>
+            <span>مقدار باید یکی از گزینه‌های تعیین‌شده باشد.</span>
+        </div>
+    </div>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>اعتبارسنجی فرم ثبت‌نام</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::post('/register', function ($request) {
+
+    $data = AtrimAPI::validate(
+        $request->all(),
+        [
+            'name' => 'required|string|min:3|max:50',
+            'email' => 'required|email',
+            'age' => 'required|integer|min:18'
+        ]
+    );
+
+    return AtrimAPI::success(
+        $data,
+        'اطلاعات معتبر است.',
+        201
+    );
+
+});</code></pre>
+    </div>
+
+    <p>
+        <strong>نکته فنی:</strong>
+        در پیاده‌سازی فعلی، خطای اعتبارسنجی با
+        <code>InvalidArgumentException</code> ایجاد می‌شود
+        و در مدیریت عمومی خطا به وضعیت 500 تبدیل می‌شود.
+        بنابراین برای استفاده عملی، مدیریت اختصاصی خطای 422
+        باید به نسخه افزونه اضافه شود. همچنین قوانین فعلی
+        برای تمام انواع داده و ساختارهای تو در تو کافی نیستند.
+    </p>
+
+    <h3>۶. Middleware — کنترل درخواست‌ها</h3>
+
+    <p>
+        Middleware لایه‌ای بین دریافت درخواست و اجرای Callback
+        مسیر است. از آن می‌توان برای احراز هویت، کنترل دسترسی،
+        بررسی توکن، ثبت لاگ و کنترل درخواست‌ها استفاده کرد.
+    </p>
+
+    <div class="api-list">
+        <div>
+            <code>AtrimAPI::middleware(callable $callback): void</code>
+            <span>ثبت یک Middleware عمومی برای تمام مسیرهای API.</span>
+        </div>
+
+        <div>
+            <code>AtrimAPI::bearerAuth(callable $verify): callable</code>
+            <span>ساخت Middleware آماده برای بررسی Bearer Token با استفاده از تابع اعتبارسنجی دلخواه.</span>
+        </div>
+    </div>
+
+    <h3>ثبت Middleware عمومی</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>Middleware عمومی</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::middleware(
+    function ($request, $next) {
+
+        // بررسی یا ثبت اطلاعات درخواست
+        $result = $next($request);
+
+        return $result;
+    }
+);</code></pre>
+    </div>
+
+    <h3>ثبت Middleware اختصاصی برای مسیر</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>Middleware مسیر</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>$checkAccess = function ($request, $next) {
+
+    // بررسی دسترسی کاربر
+
+    return $next($request);
+};
+
+AtrimAPI::get(
+    '/dashboard',
+    function ($request) {
+
+        return AtrimAPI::success([
+            'dashboard' => true
+        ]);
+
+    },
+    [$checkAccess]
+);</code></pre>
+    </div>
+
+    <h3>۷. احراز هویت با Bearer Token</h3>
+
+    <p>
+        برای محدود کردن دسترسی به مسیرهای حساس می‌توانید
+        از متد <code>bearerAuth()</code> استفاده کنید.
+        این متد توکن ارسال‌شده در هدر Authorization را
+        استخراج می‌کند و آن را به تابع بررسی توکن می‌دهد.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>ساخت Middleware احراز هویت</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>$auth = AtrimAPI::bearerAuth(
+    function ($token, $request) {
+
+        // توکن را با دیتابیس یا سیستم احراز هویت
+        // پروژه خود بررسی کنید.
+
+        return $token === 'MY_SECRET_TOKEN';
+    }
+);</code></pre>
+    </div>
+
+    <p>
+        پس از ساخت Middleware می‌توانید آن را به مسیرهای
+        موردنظر اضافه کنید:
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>مسیر محافظت‌شده</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::get(
+    '/profile',
+    function ($request) {
+
+        return AtrimAPI::success([
+            'username' => 'Ali'
+        ]);
+
+    },
+    [$auth]
+);</code></pre>
+    </div>
+
+    <p>
+        برای ارسال توکن، درخواست باید هدر زیر را داشته باشد:
+    </p>
+
+    <pre><code>Authorization: Bearer YOUR_ACCESS_TOKEN</code></pre>
+
+    <p>
+        <strong>نکته امنیتی:</strong>
+        مقدار توکن نمونه صرفاً برای آموزش است.
+        در پروژه واقعی باید از توکن‌های تصادفی و امن،
+        ذخیره‌سازی امن، تاریخ انقضا، امکان ابطال و ارتباط HTTPS
+        استفاده کنید. این Middleware به‌تنهایی سیستم صدور
+        یا مدیریت توکن ایجاد نمی‌کند.
+    </p>
+
+    <h3>۸. تنظیم CORS</h3>
+
+    <p>
+        اگر فرانت‌اند پروژه شما روی دامنه یا پورت دیگری اجرا
+        می‌شود، مرورگر ممکن است درخواست‌های API را به دلیل
+        محدودیت‌های Cross-Origin مسدود کند.
+        برای کنترل این دسترسی‌ها می‌توانید CORS را فعال کنید.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>تنظیم دامنه‌های مجاز</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::configure([
+    'cors' => [
+        'enabled' => true,
+
+        'origins' => [
+            'https://example.com',
+            'http://localhost:5173'
+        ],
+
+        'methods' => [
+            'GET',
+            'POST',
+            'PUT',
+            'PATCH',
+            'DELETE',
+            'OPTIONS'
+        ],
+
+        'headers' => [
+            'Content-Type',
+            'Authorization',
+            'Accept'
+        ],
+
+        'credentials' => false
+    ]
+]);</code></pre>
+    </div>
+
+    <p>
+        در صورت فعال بودن <code>credentials</code> باید
+        دامنه‌های مشخص و مجاز استفاده شوند؛ ترکیب
+        <code>Access-Control-Allow-Credentials: true</code>
+        با مبدأ عمومی <code>*</code> در مرورگر معتبر نیست.
+        در نسخه فعلی نیز بهتر است تنظیمات Preflight پیش از
+        انتشار در محیط واقعی به‌طور کامل آزمایش شود.
+    </p>
+
+    <h3>۹. نمونه ساخت یک API کامل کاربران</h3>
+
+    <p>
+        در این مثال چند مسیر مرتبط با کاربران ایجاد می‌کنیم.
+        مثال زیر برای نمایش ساختار API است و عملیات آن به
+        دیتابیس متصل نیست. برای ذخیره‌سازی واقعی باید از کلاس
+        دیتابیس پروژه خود استفاده کنید.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>Users API</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>use Plugin\AtrimAPI;
+
+// دریافت فهرست کاربران
+AtrimAPI::get('/users', function ($request) {
+
+    return AtrimAPI::success([
+        'users' => [],
+        'page' => $request->query('page', 1)
+    ]);
+
+});
+
+// دریافت یک کاربر
+AtrimAPI::get('/users/{id}', function ($request) {
+
+    $id = $request->param('id');
+
+    return AtrimAPI::success([
+        'id' => $id,
+        'name' => 'Ali',
+        'email' => 'ali@example.com'
+    ]);
+
+});
+
+// ثبت کاربر
+AtrimAPI::post('/users', function ($request) {
+
+    $data = AtrimAPI::validate(
+        $request->all(),
+        [
+            'name' => 'required|string|min:3',
+            'email' => 'required|email'
+        ]
+    );
+
+    // ذخیره اطلاعات در دیتابیس در این قسمت
+
+    return AtrimAPI::success(
+        $data,
+        'کاربر ایجاد شد.',
+        201
+    );
+
+});
+
+// ویرایش کاربر
+AtrimAPI::put('/users/{id}', function ($request) {
+
+    $id = $request->param('id');
+
+    return AtrimAPI::success([
+        'id' => $id,
+        'updated_data' => $request->all()
+    ], 'اطلاعات کاربر ویرایش شد.');
+
+});
+
+// حذف کاربر
+AtrimAPI::delete('/users/{id}', function ($request) {
+
+    $id = $request->param('id');
+
+    // حذف اطلاعات از دیتابیس در این قسمت
+
+    return AtrimAPI::success([
+        'id' => $id
+    ], 'کاربر حذف شد.');
+
+});</code></pre>
+    </div>
+
+    <h3>۱۰. اتصال به Axios</h3>
+
+    <p>
+        AtrimAPI می‌تواند به‌عنوان Backend برای پروژه‌های
+        Vue، React، Nuxt و سایر برنامه‌های JavaScript استفاده شود.
+        برای ارسال درخواست‌ها از Axios استفاده کنید.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>ساخت نمونه Axios</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>import axios from 'axios';
+
+const api = axios.create({
+    baseURL: 'https://example.com/api',
+
+    headers: {
+        'Content-Type': 'application/json',
+        'Accept': 'application/json'
+    }
+});
+
+export default api;</code></pre>
+    </div>
+
+    <h3>دریافت اطلاعات</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>GET Request</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>api.get('/users')
+    .then(response => {
+        console.log(response.data);
+    })
+    .catch(error => {
+        console.error(error);
+    });</code></pre>
+    </div>
+
+    <h3>ارسال اطلاعات</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>POST Request</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>api.post('/users', {
+    name: 'Ali',
+    email: 'ali@example.com'
+})
+.then(response => {
+    console.log(response.data);
+})
+.catch(error => {
+    console.error(error);
+});</code></pre>
+    </div>
+
+    <h3>ارسال درخواست احراز هویت‌شده</h3>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>Bearer Token در Axios</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>api.get('/profile', {
+    headers: {
+        Authorization: 'Bearer YOUR_ACCESS_TOKEN'
+    }
+})
+.then(response => {
+    console.log(response.data);
+});</code></pre>
+    </div>
+
+    <h3>۱۱. مدیریت خطاها</h3>
+
+    <p>
+        در صورت پیدا نشدن مسیر، AtrimAPI پاسخ 404 تولید می‌کند.
+        خطاهای پیش‌بینی‌نشده در زمان اجرای مسیرها نیز توسط
+        مدیریت خطای داخلی افزونه دریافت می‌شوند.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>پاسخ خطای اختصاصی</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>AtrimAPI::get('/private-data', function ($request) {
+
+    return AtrimAPI::forbidden(
+        'شما اجازه مشاهده این اطلاعات را ندارید.'
+    );
+
+});</code></pre>
+    </div>
+
+    <p>ساختار نمونه پاسخ خطا:</p>
+
+    <pre><code>{
+    "success": false,
+    "message": "شما اجازه مشاهده این اطلاعات را ندارید.",
+    "errors": null
+}</code></pre>
+
+    <p>
+        برای خطاهای داخلی، در صورت فعال بودن حالت
+        <code>debug</code> جزئیاتی مانند پیام خطا،
+        مسیر فایل و شماره خط نیز به پاسخ اضافه می‌شوند.
+        این حالت فقط برای محیط توسعه مناسب است.
+    </p>
+
+    <h3>۱۲. فهرست متدهای AtrimAPI</h3>
+
+    <div class="api-list">
+        <div>
+            <code>configure(array $config): void</code>
+            <span>تنظیمات کلی افزونه.</span>
+        </div>
+
+        <div>
+            <code>get(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر GET.</span>
+        </div>
+
+        <div>
+            <code>post(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر POST.</span>
+        </div>
+
+        <div>
+            <code>put(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر PUT.</span>
+        </div>
+
+        <div>
+            <code>patch(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر PATCH.</span>
+        </div>
+
+        <div>
+            <code>delete(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر DELETE.</span>
+        </div>
+
+        <div>
+            <code>options(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر OPTIONS.</span>
+        </div>
+
+        <div>
+            <code>any(string $uri, callable $callback, array $middleware = []): void</code>
+            <span>ثبت مسیر برای تمام متدها.</span>
+        </div>
+
+        <div>
+            <code>middleware(callable $callback): void</code>
+            <span>ثبت Middleware عمومی.</span>
+        </div>
+
+        <div>
+            <code>bearerAuth(callable $verify): callable</code>
+            <span>ساخت Middleware احراز هویت Bearer.</span>
+        </div>
+
+        <div>
+            <code>dispatch(): bool</code>
+            <span>پردازش درخواست API.</span>
+        </div>
+
+        <div>
+            <code>validate(array $data, array $rules): array</code>
+            <span>اعتبارسنجی ورودی‌ها.</span>
+        </div>
+
+        <div>
+            <code>json(mixed $data, int $status = 200, array $headers = []): AtrimAPIResponse</code>
+            <span>ساخت پاسخ JSON.</span>
+        </div>
+
+        <div>
+            <code>success(mixed $data = null, string $message = '...', int $status = 200): AtrimAPIResponse</code>
+            <span>ساخت پاسخ موفق.</span>
+        </div>
+
+        <div>
+            <code>error(string $message, int $status = 400, mixed $errors = null): AtrimAPIResponse</code>
+            <span>ساخت پاسخ خطا.</span>
+        </div>
+
+        <div>
+            <code>notFound(string $message = '...'): AtrimAPIResponse</code>
+            <span>پاسخ 404.</span>
+        </div>
+
+        <div>
+            <code>unauthorized(string $message = '...'): AtrimAPIResponse</code>
+            <span>پاسخ 401.</span>
+        </div>
+
+        <div>
+            <code>forbidden(string $message = '...'): AtrimAPIResponse</code>
+            <span>پاسخ 403.</span>
+        </div>
+    </div>
+
+    <h3>۱۳. فهرست متدهای AtrimAPIRequest</h3>
+
+    <div class="api-list">
+        <div>
+            <code>method(): string</code>
+            <span>متد درخواست HTTP.</span>
+        </div>
+
+        <div>
+            <code>path(): string</code>
+            <span>مسیر درخواست.</span>
+        </div>
+
+        <div>
+            <code>header(string $name, mixed $default = null): mixed</code>
+            <span>دریافت هدر.</span>
+        </div>
+
+        <div>
+            <code>query(?string $key = null, mixed $default = null): mixed</code>
+            <span>دریافت پارامترهای Query String.</span>
+        </div>
+
+        <div>
+            <code>input(?string $key = null, mixed $default = null): mixed</code>
+            <span>دریافت ورودی درخواست.</span>
+        </div>
+
+        <div>
+            <code>json(): array</code>
+            <span>دریافت بدنه JSON.</span>
+        </div>
+
+        <div>
+            <code>all(): array</code>
+            <span>دریافت تمام ورودی‌ها.</span>
+        </div>
+
+        <div>
+            <code>only(array $keys): array</code>
+            <span>انتخاب فیلدهای موردنیاز.</span>
+        </div>
+
+        <div>
+            <code>except(array $keys): array</code>
+            <span>حذف فیلدهای مشخص‌شده.</span>
+        </div>
+
+        <div>
+            <code>bearerToken(): ?string</code>
+            <span>دریافت توکن Bearer.</span>
+        </div>
+
+        <div>
+            <code>isJson(): bool</code>
+            <span>بررسی نوع محتوای درخواست.</span>
+        </div>
+
+        <div>
+            <code>ip(): ?string</code>
+            <span>دریافت IP درخواست.</span>
+        </div>
+
+        <div>
+            <code>params(): array</code>
+            <span>دریافت پارامترهای مسیر.</span>
+        </div>
+
+        <div>
+            <code>param(string $key, mixed $default = null): mixed</code>
+            <span>دریافت یک پارامتر مسیر.</span>
+        </div>
+    </div>
+
+    <h3>۱۴. فهرست متدهای AtrimAPIResponse</h3>
+
+    <div class="api-list">
+        <div>
+            <code>json(mixed $data, int $status = 200, array $headers = []): self</code>
+            <span>ساخت پاسخ JSON.</span>
+        </div>
+
+        <div>
+            <code>text(string $text, int $status = 200, array $headers = []): self</code>
+            <span>ساخت پاسخ متنی.</span>
+        </div>
+
+        <div>
+            <code>empty(int $status = 204): self</code>
+            <span>ساخت پاسخ بدون بدنه.</span>
+        </div>
+
+        <div>
+            <code>send(): void</code>
+            <span>ارسال پاسخ به کلاینت.</span>
+        </div>
+    </div>
+
+    <h3>۱۵. نکات مهم توسعه و امنیت</h3>
+
+    <ul>
+        <li>
+            در محیط انتشار، حالت <code>debug</code> را غیرفعال کنید.
+        </li>
+        <li>
+            برای APIهای حساس از HTTPS و سیستم احراز هویت معتبر استفاده کنید.
+        </li>
+        <li>
+            اطلاعات ورودی را پیش از ذخیره‌سازی در دیتابیس اعتبارسنجی کنید.
+        </li>
+        <li>
+            برای جلوگیری از حملات، کوئری‌های دیتابیس را با Prepared Statement اجرا کنید.
+        </li>
+        <li>
+            اطلاعات محرمانه مانند رمز عبور و توکن را در پاسخ API برنگردانید.
+        </li>
+        <li>
+            دامنه‌های مجاز CORS را به‌صورت دقیق مشخص کنید.
+        </li>
+        <li>
+            برای هر مسیر حساس، Middleware مناسب تعریف کنید.
+        </li>
+        <li>
+            پیش از انتشار افزونه، رفتار مسیرها و کدهای وضعیت HTTP را آزمایش کنید.
+        </li>
+    </ul>
+
+    <div class="notice">
+        <strong>وضعیت نسخه فعلی:</strong>
+        این مرجع مربوط به پیاده‌سازی پایه AtrimAPI است.
+        قابلیت‌هایی مانند API Groups، نسخه‌بندی API،
+        Resource Controller، Rate Limiting، آپلود فایل،
+        JWT، صفحه‌بندی و مستندسازی خودکار در این پیاده‌سازی
+        هنوز وجود ندارند و نباید به‌عنوان متدهای آماده
+        این نسخه استفاده شوند.
+    </div>
+
 </section>
 
                 <section class="doc-section" id="versions"><label>20 · نسخه‌بندی</label>
