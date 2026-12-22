@@ -559,59 +559,178 @@ $found = DB::search('posts', 'Atrim', ['title', 'body'], ['status' =&gt; 1], 20)
                     </div>
                 </section>
 
-                <section class="doc-section" id="vh"><label>16 · کلاس‌ها</label>
-                    <h2>کلاس VH — اعتبارسنجی ورودی</h2>
-                    <p>کلاس <code>Core\Classes\VH</code> برای اعتبارسنجی داده فرم‌هاست. متد اصلی داده، قوانین، پیام سفارشی و نام نمایشی فیلدها را می‌گیرد.</p>
-                    <div class="code-block">
-                        <div class="code-head"><span>فرم ثبت‌نام</span><button class="copy-code">کپی کد</button></div>
-                        <pre><code>use Core\Classes\VH;
+               
+<section class="doc-section" id="vh">
+    <label>16 · کلاس‌ها</label>
+
+    <h2>کلاس VH — اعتبارسنجی ورودی</h2>
+
+    <p>
+        کلاس <code>Core\Classes\VH</code> برای اعتبارسنجی داده‌های ورودی فرم‌ها استفاده می‌شود.
+        این کلاس امکان بررسی نوع داده، الزامی بودن فیلدها، محدودیت طول و مقدار،
+        قالب داده‌ها و تطبیق مقادیر را فراهم می‌کند.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>اعتبارسنجی فرم ثبت‌نام</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>use Core\Classes\VH;
 
 $valid = VH::validation(
     input(),
     [
-        'name' =&gt; 'required|string|min:3|max:60',
-        'email' =&gt; 'required|email',
-        'age' =&gt; 'nullable|integer|min:18',
-        'password' =&gt; 'required|password:8',
-        'password_confirmation' =&gt; 'required'
+        'name' => 'required|string|min:3|max:60',
+        'email' => 'required|email',
+        'age' => 'nullable|integer|min:18',
+        'password' => 'required|password:8',
+        'password_confirmation' => 'required'
     ],
-    ['email.email' =&gt; 'فرمت ایمیل صحیح نیست.'],
-    ['name' =&gt; 'نام', 'email' =&gt; 'ایمیل', 'age' =&gt; 'سن']
+    [
+        'email.email' => 'فرمت ایمیل صحیح نیست.'
+    ],
+    [
+        'name' => 'نام',
+        'email' => 'ایمیل',
+        'age' => 'سن',
+        'password' => 'رمز عبور'
+    ]
 );
 
 if (!$valid) {
-    $errors = VH::$message;
+    foreach (VH::$message as $error) {
+        echo '&lt;div class="error-msg"&gt;' . e($error) . '&lt;/div&gt;';
+    }
 }</code></pre>
-                    </div>
-                    <p><code>VH::validation()</code> در موفقیت true و در صورت خطا false می‌دهد. خطاها در <code>VH::$message</code> با کلید نام فیلد ذخیره می‌شوند. <code>VH::fails()</code> وجود خطا را بررسی می‌کند.</p>
-                    <h3>قوانین نسخه 1</h3>
-                    <div class="rule-grid">
-                        <div><code>required</code><span>فیلد باید مقدار داشته باشد.</span></div>
-                        <div><code>nullable</code><span>فیلد خالی از بررسی‌های دیگر عبور می‌کند.</span></div>
-                        <div><code>bail</code><span>توقف پس از اولین خطای همان فیلد.</span></div>
-                        <div><code>string</code><span>مقدار رشته باشد.</span></div>
-                        <div><code>numeric / integer</code><span>عدد اعشاری یا صحیح.</span></div>
-                        <div><code>boolean / array</code><span>نوع بولی یا آرایه.</span></div>
-                        <div><code>email / url / ip</code><span>بررسی قالب ایمیل، URL و IP.</span></div>
-                        <div><code>date</code><span>تاریخ دقیق با قالب YYYY-MM-DD.</span></div>
-                        <div><code>min:n / max:n</code><span>حداقل/حداکثر طول، مقدار یا تعداد آیتم.</span></div>
-                        <div><code>between:a,b</code><span>قرار گرفتن اندازه یا مقدار بین دو حد.</span></div>
-                        <div><code>size:n / digits:n</code><span>اندازه یا تعداد رقم دقیق.</span></div>
-                        <div><code>same:field</code><span>برابری با فیلد دیگر.</span></div>
-                        <div><code>confirmed</code><span>برابری با field_confirmation.</span></div>
-                        <div><code>different:field</code><span>تفاوت با فیلد دیگر.</span></div>
-                        <div><code>in:a,b / not_in:a,b</code><span>مقدار باید داخل/خارج گزینه‌ها باشد.</span></div>
-                        <div><code>regex / not_regex</code><span>تطبیق یا عدم تطبیق با الگوی regex.</span></div>
-                        <div><code>english / persian</code><span>محدودسازی به حروف انگلیسی یا فارسی.</span></div>
-                        <div><code>alpha_num / alpha_dash</code><span>حروف/عدد یا حروف/عدد/خط تیره/زیرخط.</span></div>
-                        <div><code>mobile</code><span>شماره با الگوی 09 و 11 رقم.</span></div>
-                        <div><code>national_code</code><span>کد ملی 10 رقمی با رقم کنترل.</span></div>
-                        <div><code>password</code><span>حداقل طول، حروف کوچک و بزرگ انگلیسی، عدد و نماد.</span></div>
-                    </div>
-                    <div class="notice info"><b>ساختار قوانین</b>
-                        <p>قوانین را با | جدا کنید؛ مانند <code>required|string|min:3</code>. برای پارامتر چندگانه از دونقطه استفاده کنید؛ مانند <code>between:3,20</code>. می‌توانید قوانین را به شکل آرایه رشته‌ها نیز ارسال کنید. پیام سفارشی با کلید field.rule یا نام قانون تعریف می‌شود.</p>
-                    </div>
-                </section>
+    </div>
+
+    <h3>خروجی اعتبارسنجی</h3>
+
+    <p>
+        متد <code>VH::validation()</code> در صورت موفقیت مقدار
+        <code>true</code> و در صورت وجود خطا مقدار <code>false</code>
+        برمی‌گرداند.
+    </p>
+
+    <p>
+        پیام‌های خطا در ویژگی استاتیک <code>VH::$message</code>
+        به‌صورت یک آرایه یک‌بعدی از رشته‌ها ذخیره می‌شوند.
+        بنابراین برای دریافت تمام خطاها تنها به یک حلقه نیاز دارید.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>دسترسی به پیام‌های خطا</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>if (VH::fails()) {
+    foreach (VH::$message as $error) {
+        echo e($error) . '&lt;br&gt;';
+    }
+}</code></pre>
+    </div>
+
+    <p>
+        متد <code>VH::fails()</code> برای بررسی وجود خطا استفاده می‌شود.
+        در صورت وجود حداقل یک خطا، مقدار <code>true</code> برمی‌گرداند.
+    </p>
+
+    <h3>قوانین نسخه 1</h3>
+
+    <div class="rule-grid">
+        <div><code>required</code><span>فیلد باید مقدار داشته باشد و خالی نباشد.</span></div>
+        <div><code>nullable</code><span>در صورت خالی بودن فیلد، بررسی سایر قوانین آن انجام نمی‌شود.</span></div>
+        <div><code>bail</code><span>پس از اولین خطای همان فیلد، بررسی قوانین بعدی آن متوقف می‌شود.</span></div>
+        <div><code>string</code><span>مقدار باید از نوع رشته باشد.</span></div>
+        <div><code>numeric</code><span>مقدار باید عدد صحیح یا اعشاری باشد.</span></div>
+        <div><code>integer</code><span>مقدار باید عدد صحیح معتبر باشد.</span></div>
+        <div><code>boolean / array</code><span>بررسی نوع داده بولی یا آرایه.</span></div>
+        <div><code>email / url / ip</code><span>بررسی اعتبار قالب ایمیل، آدرس وب و IP.</span></div>
+        <div><code>date</code><span>بررسی تاریخ معتبر با قالب YYYY-MM-DD.</span></div>
+        <div><code>min:n / max:n</code><span>تعیین حداقل و حداکثر طول رشته، مقدار عددی یا تعداد آیتم آرایه.</span></div>
+        <div><code>between:a,b</code><span>قرار گرفتن طول، مقدار یا تعداد آیتم بین دو حد مشخص.</span></div>
+        <div><code>size:n</code><span>بررسی اندازه دقیق رشته، مقدار عددی یا تعداد آیتم آرایه.</span></div>
+        <div><code>digits:n</code><span>مقدار باید دقیقاً شامل تعداد مشخصی رقم باشد.</span></div>
+        <div><code>same:field</code><span>مقدار فیلد باید با فیلد مشخص‌شده یکسان باشد.</span></div>
+        <div><code>confirmed</code><span>مقدار باید با فیلد دارای پسوند _confirmation مطابقت داشته باشد.</span></div>
+        <div><code>different:field</code><span>مقدار فیلد باید با فیلد مشخص‌شده متفاوت باشد.</span></div>
+        <div><code>in:a,b / not_in:a,b</code><span>مقدار باید در فهرست گزینه‌های مجاز یا خارج از آن باشد.</span></div>
+        <div><code>regex / not_regex</code><span>بررسی تطبیق یا عدم تطبیق مقدار با الگوی Regex.</span></div>
+        <div><code>english / persian</code><span>محدودسازی مقدار به حروف انگلیسی یا حروف فارسی و فاصله.</span></div>
+        <div><code>alpha_num</code><span>مقدار باید فقط شامل حروف انگلیسی و اعداد باشد.</span></div>
+        <div><code>alpha_dash</code><span>مقدار باید شامل حروف انگلیسی، اعداد، خط تیره یا زیرخط باشد.</span></div>
+        <div><code>mobile</code><span>بررسی شماره موبایل با الگوی 09 و 11 رقم.</span></div>
+        <div><code>national_code</code><span>بررسی اعتبار کد ملی 10 رقمی با محاسبه رقم کنترل.</span></div>
+        <div><code>password</code><span>بررسی حداقل طول، حروف کوچک و بزرگ انگلیسی، عدد و نماد.</span></div>
+    </div>
+
+    <h3>تعریف پیام‌های سفارشی</h3>
+
+    <p>
+        برای هر قانون می‌توانید پیام اختصاصی تعریف کنید.
+        پیام‌ها با دو روش قابل تنظیم هستند:
+        کلید عمومی قانون یا ترکیب نام فیلد و قانون.
+    </p>
+
+    <div class="code-block">
+        <div class="code-head">
+            <span>پیام‌های اختصاصی</span>
+            <button class="copy-code">کپی کد</button>
+        </div>
+        <pre><code>$valid = VH::validation(
+    input(),
+    [
+        'email' => 'required|email',
+        'username' => 'required|min:5'
+    ],
+    [
+        'email.email' => 'آدرس ایمیل واردشده معتبر نیست.',
+        'required' => 'تکمیل فیلد :attribute الزامی است.',
+        'min.string' => ':attribute باید حداقل :min کاراکتر باشد.'
+    ],
+    [
+        'email' => 'ایمیل',
+        'username' => 'نام کاربری'
+    ]
+);</code></pre>
+    </div>
+
+    <p>
+        در پیام‌های سفارشی می‌توانید از عبارت‌های جایگزین زیر استفاده کنید:
+    </p>
+
+    <div class="rule-grid">
+        <div><code>:attribute</code><span>نام نمایشی فیلد.</span></div>
+        <div><code>:min</code><span>حداقل مقدار یا طول مجاز.</span></div>
+        <div><code>:max</code><span>حداکثر مقدار یا طول مجاز.</span></div>
+        <div><code>:size</code><span>اندازه مورد انتظار.</span></div>
+        <div><code>:digits</code><span>تعداد رقم مورد انتظار.</span></div>
+        <div><code>:other</code><span>نام نمایشی فیلد مقایسه‌شونده.</span></div>
+    </div>
+
+    <div class="notice info">
+        <b>ساختار قوانین</b>
+        <p>
+            قوانین را با علامت <code>|</code> از یکدیگر جدا کنید.
+            برای قوانین پارامتردار از علامت <code>:</code> استفاده کنید.
+            برای مثال:
+            <code>required|string|min:3|max:60</code>.
+            قوانین چندپارامتری مانند <code>between:3,20</code>
+            نیز پشتیبانی می‌شوند.
+            همچنین می‌توانید قوانین را به‌صورت آرایه‌ای از رشته‌ها ارسال کنید.
+        </p>
+    </div>
+
+    <div class="notice warning">
+        <b>نکته امنیتی</b>
+        <p>
+            اعتبارسنجی ورودی به‌تنهایی جایگزین محافظت CSRF،
+            پاک‌سازی خروجی HTML یا بررسی مجوزهای دسترسی نیست.
+            هنگام نمایش پیام‌ها و داده‌های کاربر، خروجی را به‌صورت امن مدیریت کنید.
+        </p>
+    </div>
+</section>
 
                 <section class="doc-section" id="cli"><label>17 · ابزار توسعه</label>
                     <h2>دستورهای خط فرمان</h2>
